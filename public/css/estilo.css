@@ -2311,10 +2311,19 @@ body.minhas-viagens {
   border-collapse: collapse;
 }
 
+/* Padroniza o tamanho das etiquetas de status */
+.status-paga,
+.status-prevista {
+  display: inline-block;
+  width: 80px;
+  text-align: center;
+  box-sizing: border-box;
+}
+
 /* Rolagem da tabela de despesas */
 .rolagem-despesas {
-  /*altura maxima de 300 px, se passar disso, o usuario precisa "scrollar"*/
-  max-height: 300px;
+  /*altura maxima de 400 px, se passar disso, o usuario precisa "scrollar"*/
+  max-height: 400px;
   overflow-y: auto;
 }
 
@@ -2339,6 +2348,18 @@ body.minhas-viagens {
 .tabela-despesas td[colspan="6"] {
   text-align: center;
   color: #625A75;
+}
+
+/* Centraliza as colunas de categoria e status */
+/* seleciona o cabeçalho da segunda coluna*/
+.tabela-despesas th:nth-child(2),
+/* seleciona a segunda célula de cada linha*/
+.tabela-despesas td:nth-child(2),
+/* seleciona o cabeçalho da sexta coluna*/
+.tabela-despesas th:nth-child(6),
+/* seleciona a sexta célula de cada linha*/
+.tabela-despesas td:nth-child(6) {
+  text-align: center;
 }
 
 /* Aparência das categorias e dos status */
@@ -2380,6 +2401,18 @@ body.minhas-viagens {
 .categoria-outros {
   background-color: #FFF0DF;
   color: #A85B18;
+}
+
+/* Padroniza o tamanho das etiquetas de categoria */
+.categoria-hospedagem,
+.categoria-transporte,
+.categoria-alimentacao,
+.categoria-passeios,
+.categoria-outros {
+  display: inline-block;
+  width: 110px;
+  text-align: center;
+  box-sizing: border-box;
 }
 
 /* Status */
