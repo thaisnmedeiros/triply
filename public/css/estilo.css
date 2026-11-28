@@ -2121,6 +2121,53 @@ body.minhas-viagens {
   margin-bottom: 20px;
 }
 
+/* Organização vertical dos cards */
+.card-despesas,
+.card-roteiro {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Posicionamento dos botões na parte inferior */
+.card-despesas .acoes-despesas,
+.card-roteiro .acoes-roteiro {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: auto;
+  padding-top: 20px;
+}
+
+/* Padronização dos botões */
+.acoes-despesas .botao-nova-despesa,
+.acoes-roteiro .botao-nova-atividade {
+  background-color: #820AD1;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 16px;
+  height: 38px;
+  font-size: 13px;
+  cursor: pointer;
+  margin: 0;
+}
+
+.acoes-despesas .botao-nova-despesa:hover,
+.acoes-roteiro .botao-nova-atividade:hover {
+  background-color: #6908A8;
+}
+
+/* Botão do roteiro ocupa toda a largura */
+.acoes-roteiro .botao-nova-atividade {
+  width: 100%;
+}
+
+/* Espaçamento dos formulários quando abertos */
+.card-despesas .formulario-despesa,
+.card-roteiro .adicionar-roteiro {
+  margin-top: 15px;
+  margin-bottom: 0;
+}
+
 /* Botões da dashboard individual */
 .card-minha-viagem button {
   background-color: #820AD1;
@@ -2135,36 +2182,49 @@ body.minhas-viagens {
   background-color: #6908A8;
 }
 
-/* Formulário de despesas */
-.formulario-despesa {
-  background-color: #F8F4FC;
-  padding: 16px;
-  border-radius: 12px;
-  margin-top: 15px;
+/* Cabeçalho da seção de despesas */
+
+.linha-despesas-roteiro .cabecalho-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
   margin-bottom: 20px;
 }
 
-/* Título do formulário */
-.formulario-despesa .titulo-formulario-despesa {
-  font-size: 16px;
-  color: #820AD1;
-  margin: 0 0 14px;
+.card-roteiro .botao-nova-atividade {
+  width: 100%;
+  background-color: #820AD1;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 16px;
+  margin: 15px 0 0;
+  font-size: 13px;
+  cursor: pointer;
 }
 
-/* Organização das linhas */
-.linha-campos-despesa {
-  display: flex;
-  gap: 10px;
-  margin-bottom: 12px;
+.card-roteiro .botao-nova-atividade:hover {
+  background-color: #6908A8;
 }
 
-/* Organização individual de cada campo */
-.campo-despesa {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  min-width: 0;
-  gap: 5px;
+/* Botão de abrir formulário */
+
+.cabecalho-card .botao-nova-despesa {
+  background-color: #820AD1;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-size: 13px;
+  cursor: pointer;
+  /* impede que o texto quebre em duas linhas*/
+  white-space: nowrap;
+  margin: 0;
+}
+
+.cabecalho-card .botao-nova-despesa:hover {
+  background-color: #6908A8;
 }
 
 /* Campo de descrição um pouco maior */
@@ -2372,7 +2432,7 @@ body.minhas-viagens {
   position: relative;
   border-left: 2px solid #E5D5F5;
   padding-left: 22px;
-  padding-bottom: 25px;
+  padding-bottom: 16px;
   background-color: transparent;
   border-radius: 0;
   margin: 0;
@@ -2400,7 +2460,7 @@ body.minhas-viagens {
   font-size: 15px;
   font-weight: bold;
   padding: 0;
-  margin: 0 0 12px;
+  margin: 0 0 8px;
 }
 
 /* Grupo de atividades do dia */
