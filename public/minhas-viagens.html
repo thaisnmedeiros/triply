@@ -117,7 +117,7 @@
                         <h3>Progresso dos preparativos</h3>
                         <p>Acompanhe a conclusão dos preparativos de cada viagem.</p>
 
-                        <canvas id="grafico_preparativos"></canvas>
+                        <div id="grafico_preparativos" class="lista-preparativos"></div>
                     </div>
 
                 </div>
@@ -239,7 +239,8 @@
         function carregarPreparativos() {
 
             let idUsuario = sessionStorage.ID_USUARIO;
-            /* Recupera os nomes e IDs das viagens */
+
+            // Recupera os nomes e IDs das viagens
             let nomes = JSON.parse(sessionStorage.NOMES_VIAGENS);
             let ids = JSON.parse(sessionStorage.IDS_VIAGENS);
 
@@ -249,67 +250,106 @@
                 })
                 .then(function (preparativos) {
 
-                    let nomesViagens = [];
-                    let progressos = [];
-                    /* Para a terceira KPI de preparativos concluidos */
+                    // Variáveis para calcular a terceira KPI
                     let totalTarefas = 0;
                     let totalConcluidas = 0;
 
-                    for (let i = 0; i < preparativos.length; i++) {
+                    // Limpa as barras antes de preencher novamente
+                    grafico_preparativos.innerHTML = "";
 
-                        let total = preparativos[i].totalTarefas;
-                        let concluidas = preparativos[i].tarefasConcluidas;
+                    // Percorre todas as viagens cadastradas
+                    for (let i = 0; i < ids.length; i++) {
 
-                        let percentual = (concluidas / total) * 100;
+                        let nomeViagem = nomes[i];
+                        let total = 0;
+                        let concluidas = 0;
+                        let percentual = 0;
 
-                        /* soma as tarefas para calcular o progresso geral para a terceira KPI */
-                        totalTarefas += Number(total);
-                        totalConcluidas += Number(concluidas);
+                        // Procura os preparativos correspondentes à viagem
+                        for (let j = 0; j < preparativos.length; j++) {
 
-                        /* Procura o nome da viagem pelo ID */
-                        for (let j = 0; j < ids.length; j++) {
+                            if (ids[i] == preparativos[j].fkViagem) {
 
-                            if (ids[j] == preparativos[i].fkViagem) {
-                                nomesViagens.push(nomes[j]);
+                                total = Number(preparativos[j].totalTarefas);
+                                concluidas = Number(preparativos[j].tarefasConcluidas);
+
                             }
                         }
-                        progressos.push(percentual);
+
+                        // Calcula o percentual de conclusão da viagem
+                        if (total > 0) {
+                            percentual = (concluidas / total) * 100;
+                        }
+
+                        // Soma as tarefas para calcular a KPI geral
+                        totalTarefas += total;
+                        totalConcluidas += concluidas;
+
+                        // Define as classes CSS padrão
+                        let classeBarra = "progresso-preenchimento";
+                        let classePercentual = "percentual-preparativos";
+
+                        // Se todos os preparativos estiverem concluídos,
+                        // altera a cor para verde
+                        if (percentual == 100) {
+
+                            classeBarra += " progresso-concluido";
+                            classePercentual += " percentual-concluido";
+
+                        }
+
+                        // Cria a estrutura de cada barra de progresso
+                        let card = document.createElement("div");
+
+                        card.className = "progresso-viagem";
+
+                        card.innerHTML = `
+                    <div class="informacoes-progresso">
+
+                        <span class="nome-viagem-progresso"></span>
+
+                        <span class="${classePercentual}">
+                            ${percentual.toFixed(0)}%
+                        </span>
+
+                    </div>
+
+                    <div class="progresso-fundo">
+                        <div class="${classeBarra}"
+                            style="width: ${percentual}%;">
+                        </div>
+
+                    </div>
+                `;
+
+                        // Busca o span que vai receber o nome da viagem
+                        let titulo = card.querySelector(".nome-viagem-progresso");
+
+                        // Coloca o nome da viagem dentro do span
+                        titulo.textContent = nomeViagem;
+
+                        // Adiciona a barra ao card principal
+                        grafico_preparativos.appendChild(card);
+
                     }
 
-                    /* calcula o percentual geral dos preparativos (KPI 3)*/
+                    if (ids.length == 0) {
+                        grafico_preparativos.innerHTML =
+                            "<p>Nenhuma viagem cadastrada.</p>";
+                    }
+
+                    // Calcula o percentual geral dos preparativos (KPI 3)
                     if (totalTarefas > 0) {
-                        let percentualGeral = (totalConcluidas / totalTarefas) * 100;
-                        preparativos_concluidos.innerHTML = percentualGeral.toFixed(0) + "%";
+
+                        let percentualGeral =
+                            (totalConcluidas / totalTarefas) * 100;
+
+                        preparativos_concluidos.innerHTML =
+                            percentualGeral.toFixed(0) + "%";
+
                     } else {
                         preparativos_concluidos.innerHTML = "--%";
                     }
-
-                    new Chart("grafico_preparativos", {
-                        type: "bar",
-                        //coloca o nome das viagens na vertical, na esquerda
-
-                        data: {
-                            labels: nomesViagens,
-                            datasets: [{
-                                label: "Preparativos concluídos (%)",
-                                data: progressos,
-                                backgroundColor: "#D6298E",
-                                borderRadius: 8
-                            }]
-                        },
-
-                        options: {
-                            responsive: true,
-                            indexAxis: "y",
-
-                            scales: {
-                                x: {
-                                    beginAtZero: true,
-                                    max: 100
-                                }
-                            }
-                        }
-                    });
 
                 })
                 .catch(function (erro) {
