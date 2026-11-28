@@ -24,18 +24,35 @@
     <div class="pagina-viagens">
 
         <!-- Menu lateral esquedo e lista de viagens quando clica na setinha-->
-        <a href="#" class="menu-expansivel" onclick="alternarMenuViagens(); return false;">
-            Minhas viagens
-            <span id="seta_viagens">▾</span>
-        </a>
+        <!-- Menu lateral esquerdo -->
+        <div class="menu-lateral">
 
-        <div id="submenu_viagens" class="submenu-viagens">
+            <div class="menu">
 
-            <a href="minhas-viagens.html" class="viagem-selecionada">
-                Visão geral
+                <a href="minhas-viagens.html" class="logo">
+                    <img src="./assets/imgs/logo.png" alt="Triply">
+                </a>
+
+                <!-- Dashboard geral -->
+                <a href="minhas-viagens.html" class="ativo">Visão geral</a>
+
+                <!-- Menu expansível de viagens -->
+                <a href="#" class="menu-expansivel" onclick="alternarMenuViagens(); return false;">
+                    Minhas viagens
+                    <span id="seta_viagens">▾</span>
+                </a>
+
+                <!-- Lista de viagens cadastradas -->
+                <div id="submenu_viagens" class="submenu-viagens">
+                    <div id="lista_menu_viagens"></div>
+                </div>
+                <a href="nova-viagem.html">Adicionar viagem</a>
+            </div>
+
+            <a href="#" onclick="limparSessao(); return false;" class="sair-menu">
+                Sair
             </a>
 
-            <div id="lista_menu_viagens"></div>
         </div>
 
         <!-- Conteúdo da páginha -->

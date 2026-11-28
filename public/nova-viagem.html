@@ -22,20 +22,22 @@
 
         <!-- Menu lateral esquerdo -->
         <div class="menu-lateral">
-
             <div class="menu">
 
                 <a href="minhas-viagens.html" class="logo">
                     <img src="./assets/imgs/logo.png" alt="Triply">
                 </a>
 
-                <!-- Adiciona no menu esquerdo a lista de viagens pro usuario selecionar uma pra ver-->
+                <!-- Dashboard geral -->
+                <a href="minhas-viagens.html">Visão geral</a>
+
+                <!-- Menu expansível de viagens -->
                 <a href="#" class="menu-expansivel" onclick="alternarMenuViagens(); return false;">
                     Minhas viagens
                     <span id="seta_viagens">▾</span>
                 </a>
+
                 <div id="submenu_viagens" class="submenu-viagens">
-                    <a href="minhas-viagens.html">Visão geral</a>
                     <div id="lista_menu_viagens"></div>
                 </div>
 
@@ -43,17 +45,14 @@
 
             </div>
 
-            <a href="#" onclick="limparSessao()" class="sair-menu">Sair</a>
+            <a href="#" onclick="limparSessao(); return false;" class="sair-menu">
+                Sair
+            </a>
 
         </div>
 
         <!-- Conteúdo principal -->
         <div class="conteudo-viagens">
-
-            <div class="cabecalho-nova-viagem">
-                <a href="minhas-viagens.html">← Voltar para Minhas Viagens</a>
-            </div>
-
             <div class="area-nova-viagem">
                 <!-- Eo usuario seleciona a imagem da viagem -->
                 <div class="imagens-viagem">

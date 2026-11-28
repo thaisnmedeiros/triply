@@ -29,19 +29,21 @@
         <!-- Menu lateral esquerdo -->
         <div class="menu-lateral">
             <div class="menu">
+
                 <a href="minhas-viagens.html" class="logo">
                     <img src="./assets/imgs/logo.png" alt="Triply">
                 </a>
 
+                <!-- Dashboard geral das viagens -->
+                <a href="minhas-viagens.html">Visão geral</a>
+
+                <!-- Menu expansível das viagens individuais -->
                 <a href="#" class="menu-expansivel" onclick="alternarMenuViagens(); return false;">
-
                     Minhas viagens
-                    <span id="seta_viagens">▴</span>
-
+                    <span id="seta_viagens">▾</span>
                 </a>
 
-                <div id="submenu_viagens" class="submenu-viagens" style="display: block;">
-                    <a href="minhas-viagens.html">Visão geral</a>
+                <div id="submenu_viagens" class="submenu-viagens">
                     <div id="lista_menu_viagens"></div>
                 </div>
 
@@ -55,10 +57,6 @@
 
         <!-- Conteúdo principal da página-->
         <div class="conteudo-viagens">
-
-            <div class="cabecalho-minha-viagem">
-                <a href="minhas-viagens.html">← Voltar para Minhas Viagens</a>
-            </div>
 
             <!-- Banner da viagem -->
             <div class="banner-minha-viagem">
