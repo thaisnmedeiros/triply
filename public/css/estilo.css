@@ -2220,6 +2220,15 @@ body.minhas-viagens {
   margin-top: 8px;
 }
 
+/* Distribuição da seção de despesas e roteiro */
+.linha-despesas-roteiro {
+  display: grid;
+  /*a parte de despesa ocupa 70% e o roteiro ocupa 30%*/
+  grid-template-columns: 7fr 3fr;
+  gap: 20px;
+  align-items: start;
+}
+
 .formulario-despesa .botao-salvar-despesa button {
   background-color: #820AD1;
   color: #FFFFFF;
