@@ -143,7 +143,9 @@
                             --% do orçamento comprometido
                         </p>
 
-                        <progress id="barra_orcamento" value="0" max="100"></progress>
+                        <div class="barra-orcamento-fundo">
+                            <div id="barra_orcamento" class="barra-orcamento-preenchimento"></div>
+                        </div>
 
                         <!-- mensagem de alerta quando ultrapassar de 100%-->
                         <p id="alerta_orcamento"></p>
@@ -1053,30 +1055,36 @@
                 // Exibe o percentual do orçamento
                 percentual_orcamento.innerHTML = percentual.toFixed(0) + "% do orçamento comprometido";
 
-                // Atualiza a barra de progresso
-                barra_orcamento.value = percentual;
+                // Atualiza a largura da barra de orçamento
+                if (percentual > 100) {
+                    barra_orcamento.style.width = "100%";
+                } else {
+                    //ocupa o width(largura) de acordo com o percentual que der
+                    barra_orcamento.style.width = percentual + "%";
+                }
 
                 // Verifica se o orçamento está dentro do limite
+                // quando o percentual for maior que 100, a barra fica vermelha
                 if (percentual > 100) {
                     alerta_orcamento.innerHTML = "⚠️ Orçamento ultrapassado! Suas despesas previstas excedem o orçamento da viagem.";
                     //classname deixa que o JS aplique uma classe a esse elemento
                     alerta_orcamento.className = "alerta-orcamento-excedido";
-                    barra_orcamento.className = "barra-orcamento-excedido";
+                    barra_orcamento.className = "barra-orcamento-preenchimento barra-orcamento-excedido";
+
+                    // quando o percentual for maior ou igual a 80, a barra fica laranja
                 } else if (percentual >= 80) {
 
                     alerta_orcamento.innerHTML = "⚠️ Atenção! Você já comprometeu grande parte do orçamento.";
 
                     alerta_orcamento.className = "alerta-orcamento-atencao";
-                    barra_orcamento.className = "barra-orcamento-atencao";
+                    barra_orcamento.className = "barra-orcamento-preenchimento barra-orcamento-atencao";
 
                 } else {
-
                     alerta_orcamento.innerHTML = "";
-
                     alerta_orcamento.className = "";
-                    barra_orcamento.className = "";
-
+                    barra_orcamento.className = "barra-orcamento-preenchimento";
                 }
+
             })
             .catch(function (erro) {
                 console.log("Erro ao carregar despesas:", erro);

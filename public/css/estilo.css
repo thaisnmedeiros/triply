@@ -1281,6 +1281,34 @@ body.minhas-viagens {
   margin-top: 8px;
 }
 
+/* Fundo da barra de orçamento */
+.barra-orcamento-fundo {
+  width: 100%;
+  height: 12px;
+  background-color: #E9E3F0;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+/* Preenchimento da barra de orçamento */
+.barra-orcamento-preenchimento {
+  width: 0%;
+  height: 100%;
+  background-color: #820AD1;
+  border-radius: 20px;
+  transition: width 0.5s;
+}
+
+/* Orçamento em atenção */
+.barra-orcamento-atencao {
+  background-color: #F5A623;
+}
+
+/* Orçamento ultrapassado */
+.barra-orcamento-excedido {
+  background-color: #E53935;
+}
+
 /* Links do menu */
 .menu {
   display: flex;
