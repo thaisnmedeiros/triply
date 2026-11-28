@@ -730,6 +730,7 @@
                     //o onchange muda para o 1 ou 0 a partir do momento que o usuario clica e chama a funcao atualizartarefa
                     //this.checked fala se o checkbox esta marcado (true) ou nao (false)
                     //${item.tarefa} mostra o texto da tarefa
+                    //cada lixeira enviará o ID da sua respectiva tarefa quando for clicada
                     lista_checklist.innerHTML += `
                     <div class="item-checklist">
                         <input type="checkbox" ${marcado}
@@ -737,7 +738,8 @@
 
                         <span>${item.tarefa}</span>
 
-                        <button class="botao-excluir-tarefa">
+                        <button class="botao-excluir-tarefa"
+                            onclick="excluirTarefa(${item.idChecklist})">
                             <img src="./assets/imgs/lixeira-triply.svg" alt="Excluir tarefa">
                         </button>
                     </div>
@@ -799,6 +801,39 @@
             .catch(function (erro) {
                 console.log("Erro ao atualizar tarefa:", erro);
                 carregarTarefas();
+            });
+    }
+
+    // Exclui uma tarefa do checklist
+    function excluirTarefa(idChecklist) {
+
+        // Solicita a confirmação do usuário se ele tem certeza que quer excluir a tarefa
+        //O confirm() abre uma caixa de diálogo do navegador com dois botões pro usuario clicar: Cancelar e OK (true ou false)
+        let confirmacao = confirm("Tem certeza que deseja excluir esta tarefa?");
+
+        // Se o usuário cancelar, encerra a função
+        if (confirmacao == false) {
+            return;
+        }
+
+        // Recupera o ID da viagem selecionada
+        let fkViagem = sessionStorage.ID_VIAGEM;
+
+        // Envia a solicitação de exclusão para o servidor
+        fetch(`/checklist/excluir/${idChecklist}/${fkViagem}`, {
+            method: "DELETE"
+        })
+            .then(function (resposta) {
+                if (resposta.ok) {
+                    // Atualiza a lista e o progresso do checklist
+                    carregarTarefas();
+                } else {
+                    alert("Erro ao excluir tarefa!");
+                }
+            })
+            .catch(function (erro) {
+                console.log("Erro ao excluir tarefa:", erro);
+                alert("Não foi possível excluir a tarefa!");
             });
     }
 

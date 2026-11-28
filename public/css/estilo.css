@@ -2055,30 +2055,37 @@ body.minhas-viagens {
   border-bottom: 1px solid #EAE4F0;
 }
 
-/* Botão para excluir uma tarefa */
+/* Botão de excluir tarefa */
 .item-checklist .botao-excluir-tarefa {
   background-color: transparent;
   border: none;
-  padding: 0;
+  border-radius: 8px;
+  padding: 6px;
+  width: 32px;
+  height: 32px;
+  /*coloca os icones de lixeira pra a direita*/
   margin-left: auto;
   cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.2s;
 }
 
-/* Imagem da lixeira */
+/* Ícone da lixeira */
 .item-checklist .botao-excluir-tarefa img {
-  width: 24px;
-  height: 24px;
+  width: 20px;
+  height: 20px;
 }
 
-/* Efeito ao passar o mouse */
+/* Fundo ao passar o mouse */
 .item-checklist .botao-excluir-tarefa:hover {
-  opacity: 0.7;
+  background-color: #FDE8E8;
 }
 
-/* Efeito ao passar o mouse sobre a lixeira */
-.item-checklist .botao-excluir-tarefa:hover {
-  background-color: transparent;
-  opacity: 0.6;
+/* Ícone vermelho ao passar o mouse, muda da cor roxa pra vermelha, com o plano de fundo rosa claro*/
+.item-checklist .botao-excluir-tarefa:hover img {
+  content: url("../assets/imgs/lixeira-triply-hover.svg");
 }
 
 .item-checklist span {
