@@ -98,11 +98,44 @@ function atualizarTarefa(req, res) {
     }
 }
 
+// Exclui uma tarefa do checklist
+function excluirTarefa(req, res) {
+
+    // Recupera os dados enviados pelo JavaScript
+    let idChecklist = req.params.idChecklist;
+    let fkViagem = req.params.fkViagem;
+
+    // Verifica se os IDs foram informados
+    if (idChecklist == undefined || fkViagem == undefined) {
+
+        res.status(400).send("Dados da tarefa não informados!");
+
+    } else {
+
+        checklistModel.excluirTarefa(idChecklist, fkViagem)
+            .then(function (resultado) {
+
+                // Verifica se a exclusão realmente aconteceu antes de informar sucesso ao usuário
+                if (resultado.affectedRows > 0) {
+                    res.json(resultado);
+                } else {
+                    res.status(404).send("Tarefa não encontrada!");
+                }
+
+            })
+            .catch(function (erro) {
+                console.log("Erro ao excluir tarefa:", erro);
+                res.status(500).send("Erro ao excluir tarefa!");
+            });
+    }
+}
+
 module.exports = {
     listarProgresso,
     cadastrarTarefa,
     listarTarefas,
-    atualizarTarefa
+    atualizarTarefa,
+    excluirTarefa
 };
 
 //O model vai consultar o banco e retornar:

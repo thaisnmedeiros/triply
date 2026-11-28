@@ -59,9 +59,25 @@ function atualizarTarefa(idChecklist, concluida, fkViagem) {
     return database.executar(instrucaoSql, valores);
 }
 
+// Exclui uma tarefa do checklist da viagem
+//idChecklist: identifica qual tarefa deve ser excluída.
+//fkViagem: garante que a tarefa pertence à viagem informada.
+function excluirTarefa(idChecklist, fkViagem) {
+
+    var instrucaoSql = `
+        DELETE FROM checklist
+        WHERE idChecklist = ? AND fkViagem = ?;
+    `;
+
+    var valores = [idChecklist, fkViagem];
+
+    return database.executar(instrucaoSql, valores);
+}
+
 module.exports = {
     listarProgresso,
     cadastrarTarefa,
     listarTarefas,
-    atualizarTarefa
+    atualizarTarefa,
+    excluirTarefa
 };

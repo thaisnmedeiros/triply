@@ -23,6 +23,11 @@ router.put("/atualizar", function (req, res) {
     checklistController.atualizarTarefa(req, res);
 });
 
+// Exclui uma tarefa do checklist
+router.delete("/excluir/:idChecklist/:fkViagem", function (req, res) {
+    checklistController.excluirTarefa(req, res);
+});
+
 module.exports = router;
 
 //GET - CONSULTA INFORMAÇÕES
