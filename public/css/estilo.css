@@ -2221,12 +2221,13 @@ body.minhas-viagens {
 }
 
 /* Distribuição da seção de despesas e roteiro */
-.linha-despesas-roteiro {
+.linha-minha-viagem.linha-despesas-roteiro {
   display: grid;
   /*a parte de despesa ocupa 70% e o roteiro ocupa 30%*/
   grid-template-columns: 7fr 3fr;
   gap: 20px;
-  align-items: start;
+  /*deixa os dois cards com a mesma altura*/
+  align-items: stretch;
 }
 
 .formulario-despesa .botao-salvar-despesa button {
@@ -2358,120 +2359,134 @@ body.minhas-viagens {
 
 /* Lista de atividades do roteiro */
 .lista-roteiro {
-  background-color: #F7F0FC;
-  padding: 24px;
-  border-radius: 12px;
-  margin: 24px 0;
-  /*permite que a lista cresça so ate 500px de altura */
-  max-height: 500px;
-  /*coloca uma barra de rolagem pra o usuario scrollar quando ultrapassar dessa altura */
+  background-color: transparent;
+  max-height: 450px;
   overflow-y: auto;
-}
-
-/* Cada atividade */
-.item-roteiro {
-  padding: 15px;
-  margin-bottom: 12px;
-  background-color: #F7F3FC;
-  border-radius: 10px;
-  border-left: 4px solid #820AD1;
-}
-
-.item-roteiro h3 {
-  font-size: 13px;
-  color: #820AD1;
-  margin-bottom: 8px;
-}
-
-.item-roteiro p {
-  font-size: 14px;
-  color: #1D142B;
-  margin-bottom: 0;
-}
-
-/* Adicionar atividade */
-.adicionar-roteiro {
-  display: flex;
-  gap: 10px;
   margin-top: 25px;
+  padding: 5px 10px;
+}
+
+/* Cada dia da linha do tempo */
+.dia-roteiro {
+  /* transforma a div do dia em uma referência de posicionamento.*/
+  position: relative;
+  border-left: 2px solid #E5D5F5;
+  padding-left: 22px;
+  padding-bottom: 25px;
+  background-color: transparent;
+  border-radius: 0;
+  margin: 0;
+}
+
+/* Círculo que representa cada data. adiciona um circulo dentro do proprio css, como se fosse uma div */
+.dia-roteiro::before {
+  /* poderia colocar um texto, mas só quero um circulo, entao colocar conteudo vazio e so aparece o circulo roxo*/
+  content: "";
+  /* permite posicionar o círculo em relação à div do dia.*/
+  position: absolute;
+  top: 4px;
+  /* desloca o circulo pra a esquerda, pra ficar por cima da linha */
+  left: -7px;
+  width: 12px;
+  height: 12px;
+  background-color: #820AD1;
+  border-radius: 50%;
+}
+
+/* Data das atividades */
+.dia-roteiro h3 {
+  background-color: transparent;
+  color: #820AD1;
+  font-size: 15px;
+  font-weight: bold;
+  padding: 0;
+  margin: 0 0 12px;
+}
+
+/* Grupo de atividades do dia */
+.atividades-do-dia {
+  padding: 0;
 }
 
 /* Formulário do roteiro */
+
 .adicionar-roteiro {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+  background-color: #F8F4FC;
+  padding: 16px;
+  border-radius: 12px;
   margin-top: 20px;
 }
 
-/* Campos do roteiro */
+/* Título do formulário */
+
+.adicionar-roteiro .titulo-formulario-roteiro {
+  font-size: 16px;
+  color: #820AD1;
+  margin: 0 0 14px;
+}
+
+/* Organização dos campos */
+
 .campos-roteiro {
-  /* deixa o nome e data lado a lado*/
   display: flex;
+  flex-direction: column;
   gap: 12px;
 }
 
-.campos-roteiro input {
-  width: 50%;
-  min-width: 0;
+/* Cada campo do formulário */
+
+.campo-roteiro {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
 }
 
-/* Botão para adicionar atividade */
-.adicionar-roteiro button {
-  /*coloca so o botao pra a direita */
-  align-self: flex-end;
+/* Identificação dos campos */
+
+.campo-roteiro label {
+  font-size: 13px;
+  font-weight: bold;
+  color: #1D142B;
 }
 
-/* Card de cada dia */
-.dia-roteiro {
-  background-color: white;
-  border-radius: 12px;
-  margin-bottom: 12px;
-  overflow: hidden;
-}
+/* Estilização dos inputs */
 
-/* Cabeçalho com a data */
-.dia-roteiro h3 {
-  background-color: #F0E4FF;
-  color: #820AD1;
-  padding: 10px 14px;
+.adicionar-roteiro .campo-roteiro input {
+  width: 100%;
+  height: 38px;
+  padding: 0 10px;
   margin: 0;
-  font-size: 14px;
-}
-
-/* Área das atividades */
-.atividades-do-dia {
-  padding: 4px 14px;
-}
-
-/* Cada atividade cadastrada */
-.atividade-roteiro {
-  padding: 8px 0;
-  border-bottom: 1px solid #EAE4F0;
-  transition: background-color 0.2s;
-}
-
-/* Destaque quando o mouse passa sobre uma atividade */
-.atividade-roteiro:hover {
-  background-color: #FAF5FF;
+  box-sizing: border-box;
+  border: 1px solid #E5D5F5;
   border-radius: 8px;
+  background-color: #FFFFFF;
+  font-size: 13px;
+  text-align: left;
+  color: #1D142B;
 }
 
-/* Última atividade do dia */
-.atividade-roteiro:last-child {
-  border-bottom: none;
+/* Campo selecionado */
+
+.adicionar-roteiro .campo-roteiro input:focus {
+  outline: 1px solid #820AD1;
+  border-color: #820AD1;
 }
 
-/* Alterna a cor dos cabeçalhos 
-Seleciona os cards que estao nas posicoes pares*/
-.dia-roteiro:nth-child(even) h3 {
-  background-color: #FCE4F1;
-  color: #B51F76;
+/* Botão de adicionar atividade */
+.adicionar-roteiro button {
+  width: 100%;
+  background-color: #820AD1;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 16px;
+  margin-top: 15px;
+  cursor: pointer;
+  font-size: 13px;
 }
 
-/* Remove a borda da última atividade */
-.atividade-roteiro:last-child {
-  border-bottom: none;
+.adicionar-roteiro button:hover {
+  background-color: #6908A8;
 }
 
 /* PÁGINA SOBRE O TRIPLY */
