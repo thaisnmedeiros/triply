@@ -196,45 +196,65 @@
                         </div>
                     </div>
 
-                    <!-- Formulário para nova despesa -->
+                    <!-- Formulário para cadastrar uma nova despesa -->
                     <div class="formulario-despesa" id="formulario_despesa">
+
+                        <h3 class="titulo-formulario-despesa">
+                            💳 Adicionar nova despesa
+                        </h3>
 
                         <!-- Primeira linha -->
                         <div class="linha-campos-despesa">
 
-                            <input type="text" id="ipt_descricao_despesa" placeholder="Descrição da despesa">
+                            <div class="campo-despesa campo-descricao">
+                                <label for="ipt_descricao_despesa">Descrição da despesa</label>
 
-                            <select id="ipt_categoria_despesa">
-                                <option value="">Selecione a categoria</option>
-                                <option value="Hospedagem">Hospedagem</option>
-                                <option value="Transporte">Transporte</option>
-                                <option value="Alimentação">Alimentação</option>
-                                <option value="Passeios">Passeios</option>
-                                <option value="Outros">Outros</option>
-                            </select>
+                                <input type="text" id="ipt_descricao_despesa"
+                                    placeholder="Ex.: Passagem, hospedagem...">
+                            </div>
 
+                            <div class="campo-despesa">
+                                <label for="ipt_categoria_despesa">Categoria</label>
+
+                                <select id="ipt_categoria_despesa">
+                                    <option value="">Selecione a categoria</option>
+                                    <option value="Hospedagem">Hospedagem</option>
+                                    <option value="Transporte">Transporte</option>
+                                    <option value="Alimentação">Alimentação</option>
+                                    <option value="Passeios">Passeios</option>
+                                    <option value="Outros">Outros</option>
+                                </select>
+                            </div>
                         </div>
 
                         <!-- Segunda linha -->
                         <div class="linha-campos-despesa">
 
-                            <input type="number" id="ipt_valor_previsto" placeholder="Valor previsto (R$)">
+                            <div class="campo-despesa">
+                                <label for="ipt_valor_previsto">Valor previsto (R$)</label>
+                                <input type="number" id="ipt_valor_previsto" placeholder="0,00">
+                            </div>
 
-                            <input type="number" id="ipt_valor_realizado" placeholder="Valor realizado (R$)">
+                            <div class="campo-despesa">
+                                <label for="ipt_valor_realizado">Valor realizado (R$)</label>
+                                <input type="number" id="ipt_valor_realizado" placeholder="0,00" disabled>
+                            </div>
 
-                            <select id="ipt_status_despesa">
-                                <option value="Prevista">Prevista</option>
-                                <option value="Paga">Paga</option>
-                            </select>
-
+                            <div class="campo-despesa">
+                                <label for="ipt_status_despesa">Status</label>
+                                <select id="ipt_status_despesa" onchange="verificarStatusDespesa()">
+                                    <option value="Prevista">Prevista</option>
+                                    <option value="Paga">Paga</option>
+                                </select>
+                            </div>
                         </div>
 
+                        <!-- Botão de cadastro -->
                         <div class="botao-salvar-despesa">
                             <button onclick="adicionarDespesa()">
-                                Salvar despesa
+                                + Adicionar despesa
                             </button>
                         </div>
-
                     </div>
 
                     <!-- Tabela de despesas -->
@@ -490,6 +510,20 @@
             .catch(function (erro) {
                 console.log("Erro ao carregar despesas:", erro);
             });
+    }
+
+    // Verifica se a despesa já foi paga. Se não tiver sido paga, desabilita a opção de valor realizado
+    function verificarStatusDespesa() {
+
+        let status = ipt_status_despesa.value;
+
+        if (status == "Paga") {
+            ipt_valor_realizado.disabled = false;
+        } else {
+            //desabilita colocar valor no campo
+            ipt_valor_realizado.disabled = true;
+            ipt_valor_realizado.value = "";
+        }
     }
 
     // Cadastra uma despesa para a viagem selecionada

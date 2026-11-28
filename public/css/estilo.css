@@ -2137,55 +2137,102 @@ body.minhas-viagens {
 
 /* Formulário de despesas */
 .formulario-despesa {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  padding: 24px;
-  margin: 24px 0;
-  background-color: #F7F0FC;
-  border-radius: 14px;
+  background-color: #F8F4FC;
+  padding: 16px;
+  border-radius: 12px;
+  margin-top: 15px;
+  margin-bottom: 20px;
 }
 
-/* Organização dos campos */
+/* Título do formulário */
+.formulario-despesa .titulo-formulario-despesa {
+  font-size: 16px;
+  color: #820AD1;
+  margin: 0 0 14px;
+}
+
+/* Organização das linhas */
 .linha-campos-despesa {
   display: flex;
-  flex-direction: row;
-  gap: 12px;
+  gap: 10px;
+  margin-bottom: 12px;
 }
 
-/* Campos do formulário */
-.linha-campos-despesa input,
-.linha-campos-despesa select {
+/* Organização individual de cada campo */
+.campo-despesa {
+  display: flex;
+  flex-direction: column;
   flex: 1;
   min-width: 0;
-  padding: 12px;
-  border: 1px solid #E8DFF0;
-  border-radius: 8px;
-  background-color: white;
+  gap: 5px;
 }
 
-/* Alinha o botão à direita */
+/* Campo de descrição um pouco maior */
+.campo-descricao {
+  /* divide os dois itens da div assim: 54,5% / 45,5%*/
+  flex: 1.2;
+}
+
+/* Identificação dos campos */
+.campo-despesa label {
+  font-size: 13px;
+  font-weight: bold;
+  color: #1D142B;
+  margin: 0;
+}
+
+/* Padronização dos inputs e selects */
+.formulario-despesa .campo-despesa input,
+.formulario-despesa .campo-despesa select {
+  width: 100%;
+  height: 38px;
+  padding: 0 10px;
+  margin: 0;
+  box-sizing: border-box;
+  border: 1px solid #E5D5F5;
+  border-radius: 8px;
+  background-color: #FFFFFF;
+  font-size: 13px;
+  text-align: left;
+  color: #1D142B;
+}
+
+/* Campo selecionado */
+.formulario-despesa .campo-despesa input:focus,
+.formulario-despesa .campo-despesa select:focus {
+  /*remove o contorno padrao do navegador e coloca pra a borda ser roxa*/
+  outline: none;
+  border-color: #820AD1;
+}
+
+/* Campo desabilitado */
+.formulario-despesa .campo-despesa input:disabled {
+  background-color: #EDE8F2;
+  color: #A39AAC;
+  /* quando o usuário passa o mouse sobre o campo desabilitado, o cursor apresenta um símbolo de proibição 🚫 */
+  cursor: not-allowed;
+}
+
+/* Botão de cadastrar despesa */
 .botao-salvar-despesa {
   display: flex;
   justify-content: flex-end;
+  margin-top: 8px;
 }
 
-/* Primeira linha: descrição e categoria */
-.linha-campos-despesa:first-child input {
-  flex: 1.5;
+.formulario-despesa .botao-salvar-despesa button {
+  background-color: #820AD1;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 16px;
+  margin: 0;
+  cursor: pointer;
+  font-size: 13px;
 }
 
-.linha-campos-despesa:first-child select {
-  flex: 1;
-}
-
-/* Segunda linha: valores e status */
-.linha-campos-despesa:nth-child(2) input {
-  flex: 1.5;
-}
-
-.linha-campos-despesa:nth-child(2) select {
-  flex: 1;
+.formulario-despesa .botao-salvar-despesa button:hover {
+  background-color: #6908A8;
 }
 
 /* Tabela de despesas */
