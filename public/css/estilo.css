@@ -2311,10 +2311,25 @@ body.minhas-viagens {
   background-color: #6908A8;
 }
 
-/* Altura mínima do formulário de atividades */
-.card-roteiro .adicionar-roteiro {
-  min-height: 380px;
+/* Container do modal de atividades */
+.fundo-modal .adicionar-roteiro {
+  background-color: #FFFFFF;
+  border: 1px solid #E5D5F5;
+  border-radius: 16px;
+  padding: 30px;
+
+  /* Largura do formulário */
+  width: 440px;
+  max-width: 90%;
+
+  /* Evita que o formulário ultrapasse a tela */
+  max-height: 90vh;
+  overflow-y: auto;
+
   box-sizing: border-box;
+
+  /* Sombra suave ao redor do formulário */
+  box-shadow: 0 10px 40px rgba(29, 20, 43, 0.15);
 }
 
 /* Padroniza a altura dos formulários de despesas e roteiro */
