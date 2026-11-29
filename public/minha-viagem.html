@@ -253,21 +253,21 @@
                             💳 Adicionar nova despesa
                         </h3>
 
-                        <!-- Primeira linha -->
+                        <!-- Primeira linha: descrição -->
                         <div class="linha-campos-despesa">
-
                             <div class="campo-despesa campo-descricao">
                                 <label for="ipt_descricao_despesa">
                                     Descrição da despesa
                                 </label>
-
                                 <input type="text" id="ipt_descricao_despesa"
                                     placeholder="Ex.: Passagem, hospedagem...">
                             </div>
+                        </div>
 
+                        <!-- Segunda linha: categoria e status -->
+                        <div class="linha-campos-despesa">
                             <div class="campo-despesa">
                                 <label for="ipt_categoria_despesa">Categoria</label>
-
                                 <select id="ipt_categoria_despesa">
                                     <option value="">Selecione a categoria</option>
                                     <option value="Hospedagem">Hospedagem</option>
@@ -278,45 +278,40 @@
                                 </select>
                             </div>
 
-                        </div>
-
-                        <!-- Segunda linha -->
-                        <div class="linha-campos-despesa">
-
-                            <div class="campo-despesa">
-                                <label for="ipt_valor_previsto">Valor previsto (R$)</label>
-
-                                <input type="number" id="ipt_valor_previsto" placeholder="0,00">
-                            </div>
-
-                            <div class="campo-despesa">
-                                <label for="ipt_valor_realizado">Valor realizado (R$)</label>
-
-                                <input type="number" id="ipt_valor_realizado" placeholder="0,00" disabled>
-                            </div>
-
                             <div class="campo-despesa">
                                 <label for="ipt_status_despesa">Status</label>
-
                                 <select id="ipt_status_despesa" onchange="verificarStatusDespesa()">
-
                                     <option value="Prevista">Prevista</option>
                                     <option value="Paga">Paga</option>
-
                                 </select>
                             </div>
 
                         </div>
 
-                        <!-- Botão de cadastro -->
-                        <div class="botao-salvar-despesa">
-                            <button onclick="adicionarDespesa()" id="btn_salvar_despesa">
-                                + Adicionar despesa
-                            </button>
+                        <!-- Terceira linha: valores financeiros -->
+                        <div class="linha-campos-despesa">
+                            <div class="campo-despesa">
+                                <label for="ipt_valor_previsto">Valor previsto (R$)</label>
+                                <input type="number" id="ipt_valor_previsto" placeholder="0,00">
+                            </div>
+
+                            <div class="campo-despesa">
+                                <label for="ipt_valor_realizado">Valor realizado (R$)</label>
+                                <input type="number" id="ipt_valor_realizado" placeholder="0,00" disabled>
+                            </div>
                         </div>
 
-                    </div>
+                        <!-- Botões do formulário -->
+                        <div class="botao-salvar-despesa">
+                            <button class="botao-cancelar-despesa" onclick="alternarFormularioDespesa()">
+                                Cancelar
+                            </button>
 
+                            <button id="btn_salvar_despesa" onclick="adicionarDespesa()">
+                                Cadastrar despesa
+                            </button>
+                        </div>
+                    </div>
                 </div>
 
                 <!-- Roteiro da viagem -->

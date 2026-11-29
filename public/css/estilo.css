@@ -2220,6 +2220,43 @@ body.minhas-viagens {
   margin-bottom: 0;
 }
 
+/* Container do formulário de despesas */
+.card-despesas .formulario-despesa {
+  background-color: #F9F5FC;
+  border: 1px solid #E5D5F5;
+  border-radius: 16px;
+  padding: 24px;
+  margin-top: 20px;
+}
+
+/* Título do formulário */
+.titulo-formulario-despesa {
+  color: #420A70;
+  font-size: 20px;
+  margin-top: 0;
+  margin-bottom: 24px;
+}
+
+/* Organiza os campos do formulário em linhas */
+.linha-campos-despesa {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+/* Organiza o label acima do input */
+.campo-despesa {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+}
+
+/* Mantém a descrição ocupando toda a linha */
+.campo-descricao {
+  width: 100%;
+}
+
 /* Botões da dashboard individual */
 .card-minha-viagem button {
   background-color: #820AD1;
@@ -2325,11 +2362,25 @@ body.minhas-viagens {
   cursor: not-allowed;
 }
 
-/* Botão de cadastrar despesa */
+/* Botão de cadastrar e salvar despesa */
 .botao-salvar-despesa {
   display: flex;
   justify-content: flex-end;
-  margin-top: 8px;
+  align-items: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+/* Botão de cancelar cadastro ou edição */
+.formulario-despesa .botao-salvar-despesa .botao-cancelar-despesa {
+  background-color: white;
+  border: 1px solid #820AD1;
+  color: #820AD1;
+}
+
+/* Hover do botão cancelar */
+.formulario-despesa .botao-salvar-despesa .botao-cancelar-despesa:hover {
+  background-color: #F3E8FC;
 }
 
 /* Agrupa os botões de edição e exclusão */
