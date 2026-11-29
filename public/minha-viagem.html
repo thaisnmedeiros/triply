@@ -246,129 +246,138 @@
                     </div>
 
                     <!-- Formulário para cadastrar uma nova despesa -->
-                    <!-- coloca pra esconder o formulario inicialmente e so aparece quando o usuario clica pra adicionar despesa-->
-                    <div class="formulario-despesa" id="formulario_despesa" style="display: none;">
+                    <!-- Fundo do modal de despesas -->
+                    <div class="fundo-modal" id="modal_despesa" style="display: none;">
 
-                        <h3 class="titulo-formulario-despesa" id="titulo_formulario_despesa">
-                            💳 Adicionar nova despesa
-                        </h3>
+                        <!-- Formulário para cadastrar ou editar uma despesa -->
+                        <div class="formulario-despesa" id="formulario_despesa">
 
-                        <!-- Primeira linha: descrição -->
-                        <div class="linha-campos-despesa">
-                            <div class="campo-despesa campo-descricao">
-                                <label for="ipt_descricao_despesa">
-                                    Descrição da despesa
-                                </label>
-                                <input type="text" id="ipt_descricao_despesa"
-                                    placeholder="Ex.: Passagem, hospedagem...">
+                            <h3 class="titulo-formulario-despesa" id="titulo_formulario_despesa">
+                                💳 Adicionar nova despesa
+                            </h3>
+
+                            <!-- Primeira linha: descrição -->
+                            <div class="linha-campos-despesa">
+                                <div class="campo-despesa campo-descricao">
+                                    <label for="ipt_descricao_despesa">
+                                        Descrição da despesa
+                                    </label>
+                                    <input type="text" id="ipt_descricao_despesa"
+                                        placeholder="Ex.: Passagem, hospedagem...">
+                                </div>
+                            </div>
+
+                            <!-- Segunda linha: categoria e status -->
+                            <div class="linha-campos-despesa">
+                                <div class="campo-despesa">
+                                    <label for="ipt_categoria_despesa">Categoria</label>
+                                    <select id="ipt_categoria_despesa">
+                                        <option value="">Selecione a categoria</option>
+                                        <option value="Hospedagem">Hospedagem</option>
+                                        <option value="Transporte">Transporte</option>
+                                        <option value="Alimentação">Alimentação</option>
+                                        <option value="Passeios">Passeios</option>
+                                        <option value="Outros">Outros</option>
+                                    </select>
+                                </div>
+
+                                <div class="campo-despesa">
+                                    <label for="ipt_status_despesa">Status</label>
+                                    <select id="ipt_status_despesa" onchange="verificarStatusDespesa()">
+                                        <option value="Prevista">Prevista</option>
+                                        <option value="Paga">Paga</option>
+                                    </select>
+                                </div>
+
+                            </div>
+
+                            <!-- Terceira linha: valores financeiros -->
+                            <div class="linha-campos-despesa">
+                                <div class="campo-despesa">
+                                    <label for="ipt_valor_previsto">Valor previsto (R$)</label>
+                                    <input type="number" id="ipt_valor_previsto" placeholder="0,00">
+                                </div>
+
+                                <div class="campo-despesa">
+                                    <label for="ipt_valor_realizado">Valor realizado (R$)</label>
+                                    <input type="number" id="ipt_valor_realizado" placeholder="0,00" disabled>
+                                </div>
+                            </div>
+
+                            <!-- Botões do formulário -->
+                            <div class="botao-salvar-despesa">
+
+                                <button class="botao-cancelar-despesa" onclick="alternarFormularioDespesa()">
+                                    Cancelar
+                                </button>
+
+                                <button id="btn_salvar_despesa" onclick="adicionarDespesa()">
+                                    Cadastrar despesa
+                                </button>
+
                             </div>
                         </div>
+                    </div> <!-- fecha o fundo do modal -->
+                </div> <!-- fecha o card de despesas -->
 
-                        <!-- Segunda linha: categoria e status -->
-                        <div class="linha-campos-despesa">
-                            <div class="campo-despesa">
-                                <label for="ipt_categoria_despesa">Categoria</label>
-                                <select id="ipt_categoria_despesa">
-                                    <option value="">Selecione a categoria</option>
-                                    <option value="Hospedagem">Hospedagem</option>
-                                    <option value="Transporte">Transporte</option>
-                                    <option value="Alimentação">Alimentação</option>
-                                    <option value="Passeios">Passeios</option>
-                                    <option value="Outros">Outros</option>
-                                </select>
-                            </div>
-
-                            <div class="campo-despesa">
-                                <label for="ipt_status_despesa">Status</label>
-                                <select id="ipt_status_despesa" onchange="verificarStatusDespesa()">
-                                    <option value="Prevista">Prevista</option>
-                                    <option value="Paga">Paga</option>
-                                </select>
-                            </div>
-
-                        </div>
-
-                        <!-- Terceira linha: valores financeiros -->
-                        <div class="linha-campos-despesa">
-                            <div class="campo-despesa">
-                                <label for="ipt_valor_previsto">Valor previsto (R$)</label>
-                                <input type="number" id="ipt_valor_previsto" placeholder="0,00">
-                            </div>
-
-                            <div class="campo-despesa">
-                                <label for="ipt_valor_realizado">Valor realizado (R$)</label>
-                                <input type="number" id="ipt_valor_realizado" placeholder="0,00" disabled>
-                            </div>
-                        </div>
-
-                        <!-- Botões do formulário -->
-                        <div class="botao-salvar-despesa">
-                            <button class="botao-cancelar-despesa" onclick="alternarFormularioDespesa()">
-                                Cancelar
-                            </button>
-
-                            <button id="btn_salvar_despesa" onclick="adicionarDespesa()">
-                                Cadastrar despesa
-                            </button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Roteiro da viagem -->
+                <!-- Card do roteiro -->
                 <div class="card-minha-viagem card-roteiro">
 
-                    <h2>Roteiro da viagem</h2>
-                    <p>Planeje e acompanhe as experiências do seu destino.</p>
+                    <!-- Roteiro da viagem -->
+                    <div class="card-minha-viagem card-roteiro">
 
-                    <!-- Experiências cadastradas -->
-                    <div class="lista-roteiro" id="lista_roteiro">
-                        <p>Você ainda não cadastrou nenhuma atividade.</p>
-                    </div>
+                        <h2>Roteiro da viagem</h2>
+                        <p>Planeje e acompanhe as experiências do seu destino.</p>
 
-                    <!-- Botão para abrir o formulário -->
-                    <div class="acoes-roteiro">
-                        <button class="botao-nova-atividade" id="btn_nova_atividade"
-                            onclick="alternarFormularioRoteiro()">
-                            + Nova atividade
-                        </button>
-                    </div>
-
-                    <!-- Formulário de cadastro de atividades -->
-                    <div class="adicionar-roteiro" id="formulario_roteiro" style="display: none;">
-
-                        <h3 class="titulo-formulario-roteiro">
-                            📍 Nova atividade
-                        </h3>
-
-                        <div class="campos-roteiro">
-                            <!-- Nome da atividade -->
-                            <div class="campo-roteiro">
-                                <label for="ipt_atividade">Nome da atividade</label>
-                                <input type="text" id="ipt_atividade" placeholder="Ex.: Passeio na praia">
-                            </div>
-
-                            <!-- Data da atividade -->
-                            <div class="campo-roteiro">
-                                <label for="ipt_data_atividade">Data</label>
-                                <input type="date" id="ipt_data_atividade">
-                            </div>
+                        <!-- Experiências cadastradas -->
+                        <div class="lista-roteiro" id="lista_roteiro">
+                            <p>Você ainda não cadastrou nenhuma atividade.</p>
                         </div>
 
-                        <!-- Botões do formulário -->
-                        <div class="botoes-formulario-roteiro">
-                            <button class="botao-cancelar-atividade" onclick="alternarFormularioRoteiro()">
-                                Cancelar
+                        <!-- Botão para abrir o formulário -->
+                        <div class="acoes-roteiro">
+                            <button class="botao-nova-atividade" id="btn_nova_atividade"
+                                onclick="alternarFormularioRoteiro()">
+                                + Nova atividade
                             </button>
+                        </div>
 
-                            <button onclick="adicionarAtividade()">
-                                Adicionar
-                            </button>
+                        <!-- Formulário de cadastro de atividades -->
+                        <div class="adicionar-roteiro" id="formulario_roteiro" style="display: none;">
+
+                            <h3 class="titulo-formulario-roteiro">
+                                📍 Nova atividade
+                            </h3>
+
+                            <div class="campos-roteiro">
+                                <!-- Nome da atividade -->
+                                <div class="campo-roteiro">
+                                    <label for="ipt_atividade">Nome da atividade</label>
+                                    <input type="text" id="ipt_atividade" placeholder="Ex.: Passeio na praia">
+                                </div>
+
+                                <!-- Data da atividade -->
+                                <div class="campo-roteiro">
+                                    <label for="ipt_data_atividade">Data</label>
+                                    <input type="date" id="ipt_data_atividade">
+                                </div>
+                            </div>
+
+                            <!-- Botões do formulário -->
+                            <div class="botoes-formulario-roteiro">
+                                <button class="botao-cancelar-atividade" onclick="alternarFormularioRoteiro()">
+                                    Cancelar
+                                </button>
+
+                                <button onclick="adicionarAtividade()">
+                                    Adicionar
+                                </button>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
-    </div>
     </div>
     </div>
     </div>
@@ -607,10 +616,10 @@
         }
     }
 
-    // Abre ou fecha o formulário de despesas
+    // Abre ou fecha o modal de despesas
     function alternarFormularioDespesa() {
 
-        if (formulario_despesa.style.display == "none") {
+        if (modal_despesa.style.display == "none") {
 
             // Limpa o formulário para um novo cadastro
             idDespesaEdicao = null;
@@ -627,18 +636,15 @@
             titulo_formulario_despesa.innerHTML = "💳 Adicionar nova despesa";
             btn_salvar_despesa.innerHTML = "Cadastrar despesa";
 
-            // Exibe o formulário
-            formulario_despesa.style.display = "block";
-            btn_nova_despesa.innerHTML = "− Fechar";
-
+            // Exibe o modal e centraliza o formulário verticalmente e horizontalmente
+            modal_despesa.style.display = "flex";
         } else {
-
-            // Cancela a edição e fecha o formulário
+            // Cancela a edição e fecha o modal
             idDespesaEdicao = null;
-            formulario_despesa.style.display = "none";
-            btn_nova_despesa.innerHTML = "+ Nova despesa";
+            modal_despesa.style.display = "none";
         }
     }
+
     // Preenche o formulário com os dados da despesa selecionada
     function prepararEdicaoDespesa(idDespesa) {
 
@@ -667,14 +673,8 @@
                 titulo_formulario_despesa.innerHTML = "✏️ Editar despesa";
                 btn_salvar_despesa.innerHTML = "Salvar alterações";
 
-                // Abre o formulário
-                formulario_despesa.style.display = "block";
-                btn_nova_despesa.innerHTML = "− Fechar";
-
-                // Leva o usuário até o formulário
-                formulario_despesa.scrollIntoView({
-                    behavior: "smooth"
-                });
+                // Abre o modal de edição
+                modal_despesa.style.display = "flex";
 
                 break;
             }
@@ -761,9 +761,12 @@
                     window.location.reload();
 
                 } else {
-                    alert("Erro ao salvar despesa!");
+                    resposta.text().then(function (mensagem) {
+                        console.log("Código do erro:", resposta.status);
+                        console.log("Erro ao salvar despesa:", mensagem);
+                        alert(mensagem);
+                    });
                 }
-
             })
             .catch(function (erro) {
                 console.log("Erro ao cadastrar despesa:", erro);

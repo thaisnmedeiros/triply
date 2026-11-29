@@ -2223,12 +2223,24 @@ body.minhas-viagens {
 }
 
 /* Container do formulário de despesas */
-.card-despesas .formulario-despesa {
-  background-color: #F9F5FC;
+.fundo-modal .formulario-despesa {
+  background-color: #FFFFFF;
   border: 1px solid #E5D5F5;
   border-radius: 16px;
-  padding: 24px;
-  margin-top: 20px;
+  padding: 30px;
+
+  /* Define a largura do formulário */
+  width: 540px;
+  max-width: 90%;
+
+  /* Evita que o formulário ultrapasse a tela */
+  max-height: 90vh;
+  overflow-y: auto;
+
+  box-sizing: border-box;
+
+  /* Sombra suave ao redor do formulário */
+  box-shadow: 0 10px 40px rgba(29, 20, 43, 0.15);
 }
 
 /* Título do formulário */
@@ -2299,10 +2311,9 @@ body.minhas-viagens {
   background-color: #6908A8;
 }
 
-/* Padroniza a altura dos botões dos formulários */
-.botao-salvar-despesa button,
-.botoes-formulario-roteiro button {
-  height: 42px;
+/* Altura mínima do formulário de atividades */
+.card-roteiro .adicionar-roteiro {
+  min-height: 380px;
   box-sizing: border-box;
 }
 
@@ -2341,6 +2352,30 @@ body.minhas-viagens {
   /* impede que o texto quebre em duas linhas*/
   white-space: nowrap;
   margin: 0;
+}
+
+/* Fundo do modal */
+.fundo-modal {
+  display: none;
+
+  /* Posiciona o modal sobre a página, fixo e no inicio vertical e horizontal */
+  position: fixed;
+  top: 0;
+  left: 0;
+
+  /* Ocupa toda a tela */
+  width: 100%;
+  height: 100%;
+
+  /* Escurece o fundo da página */
+  background-color: rgba(29, 20, 43, 0.45);
+
+  /* Posiciona acima de tudo da tela */
+  z-index: 1000;
+
+  /* Centraliza o formulário */
+  justify-content: center;
+  align-items: center;
 }
 
 .cabecalho-card .botao-nova-despesa:hover {
