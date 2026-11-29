@@ -320,70 +320,67 @@
                     </div> <!-- fecha o fundo do modal -->
                 </div> <!-- fecha o card de despesas -->
 
-                <!-- Card do roteiro -->
+                <!-- Roteiro da viagem -->
                 <div class="card-minha-viagem card-roteiro">
 
-                    <!-- Roteiro da viagem -->
-                    <div class="card-minha-viagem card-roteiro">
+                    <h2>Roteiro da viagem</h2>
+                    <p>Planeje e acompanhe as experiências do seu destino.</p>
 
-                        <h2>Roteiro da viagem</h2>
-                        <p>Planeje e acompanhe as experiências do seu destino.</p>
-
-                        <!-- Experiências cadastradas -->
-                        <div class="lista-roteiro" id="lista_roteiro">
-                            <p>Você ainda não cadastrou nenhuma atividade.</p>
-                        </div>
-
-                        <!-- Botão para abrir o formulário -->
-                        <div class="acoes-roteiro">
-                            <button class="botao-nova-atividade" id="btn_nova_atividade"
-                                onclick="alternarFormularioRoteiro()">
-                                + Nova atividade
-                            </button>
-                        </div>
-
-                        <!-- Fundo do modal de atividades -->
-                        <div class="fundo-modal" id="modal_roteiro" style="display: none;">
-
-                            <!-- Formulário de cadastro de atividades -->
-                            <div class="adicionar-roteiro" id="formulario_roteiro">
-
-                                <h3 class="titulo-formulario-roteiro">
-                                    📍 Nova atividade
-                                </h3>
-
-                                <div class="campos-roteiro">
-                                    <!-- Nome da atividade -->
-                                    <div class="campo-roteiro">
-                                        <label for="ipt_atividade">Nome da atividade</label>
-                                        <input type="text" id="ipt_atividade" placeholder="Ex.: Passeio na praia">
-                                    </div>
-
-                                    <!-- Data da atividade -->
-                                    <div class="campo-roteiro">
-                                        <label for="ipt_data_atividade">Data</label>
-                                        <input type="date" id="ipt_data_atividade">
-                                    </div>
-
-                                </div>
-
-                                <!-- Botões do formulário -->
-                                <div class="botoes-formulario-roteiro">
-
-                                    <button class="botao-cancelar-atividade" onclick="alternarFormularioRoteiro()">
-                                        Cancelar
-                                    </button>
-
-                                    <button onclick="adicionarAtividade()">
-                                        Adicionar atividade
-                                    </button>
-                                </div>
-                            </div> <!-- Fecha o formulário -->
-                        </div> <!-- Fecha o fundo do modal -->
+                    <!-- Experiências cadastradas -->
+                    <div class="lista-roteiro" id="lista_roteiro">
+                        <p>Você ainda não cadastrou nenhuma atividade.</p>
                     </div>
+
+                    <!-- Botão para abrir o formulário -->
+                    <div class="acoes-roteiro">
+                        <button class="botao-nova-atividade" id="btn_nova_atividade"
+                            onclick="alternarFormularioRoteiro()">
+                            + Nova atividade
+                        </button>
+                    </div>
+
+                    <!-- Fundo do modal de atividades -->
+                    <div class="fundo-modal" id="modal_roteiro" style="display: none;">
+
+                        <!-- Formulário de cadastro de atividades -->
+                        <div class="adicionar-roteiro" id="formulario_roteiro">
+
+                            <h3 class="titulo-formulario-roteiro">
+                                📍 Nova atividade
+                            </h3>
+
+                            <div class="campos-roteiro">
+                                <!-- Nome da atividade -->
+                                <div class="campo-roteiro">
+                                    <label for="ipt_atividade">Nome da atividade</label>
+                                    <input type="text" id="ipt_atividade" placeholder="Ex.: Passeio na praia">
+                                </div>
+
+                                <!-- Data da atividade -->
+                                <div class="campo-roteiro">
+                                    <label for="ipt_data_atividade">Data</label>
+                                    <input type="date" id="ipt_data_atividade">
+                                </div>
+
+                            </div>
+
+                            <!-- Botões do formulário -->
+                            <div class="botoes-formulario-roteiro">
+
+                                <button class="botao-cancelar-atividade" onclick="alternarFormularioRoteiro()">
+                                    Cancelar
+                                </button>
+
+                                <button onclick="adicionarAtividade()">
+                                    Adicionar atividade
+                                </button>
+                            </div>
+                        </div> <!-- Fecha o formulário -->
+                    </div> <!-- Fecha o fundo do modal -->
                 </div>
             </div>
         </div>
+    </div>
     </div>
     </div>
     </div>
