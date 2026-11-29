@@ -55,9 +55,23 @@ function listarDespesas(fkViagem) {
     return database.executar(instrucaoSql, [fkViagem]);
 }
 
+// Exclui uma despesa cadastrada de uma viagem
+function excluirDespesa(idDespesa, fkViagem) {
+
+    var instrucaoSql = `
+        DELETE FROM despesa
+        WHERE idDespesa = ? AND fkViagem = ?;
+    `;
+
+    var valores = [idDespesa, fkViagem];
+
+    return database.executar(instrucaoSql, valores);
+}
+
 module.exports = {
     listarGastos,
     buscarDespesasPrevistas,
     cadastrarDespesa,
-    listarDespesas
+    listarDespesas,
+    excluirDespesa
 };

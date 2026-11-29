@@ -2345,7 +2345,7 @@ body.minhas-viagens {
 }
 
 /* Mensagem quando não existem despesas */
-.tabela-despesas td[colspan="6"] {
+.tabela-despesas td[colspan="7"] {
   text-align: center;
   color: #625A75;
 }
@@ -2370,6 +2370,44 @@ body.minhas-viagens {
   border-radius: 8px;
   font-size: 12px;
   font-weight: 600;
+}
+
+/* Botão de excluir despesa */
+.tabela-despesas .botao-excluir-despesa {
+  background-color: transparent;
+  border: none;
+  border-radius: 8px;
+  padding: 6px;
+  width: 32px;
+  height: 32px;
+  margin: auto;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.2s;
+}
+
+/* Ícone da lixeira */
+.tabela-despesas .botao-excluir-despesa img {
+  width: 20px;
+  height: 20px;
+}
+
+/* Fundo ao passar o mouse */
+.tabela-despesas .botao-excluir-despesa:hover {
+  background-color: #FDE8E8;
+}
+
+/* Ícone vermelho ao passar o mouse */
+.tabela-despesas .botao-excluir-despesa:hover img {
+  content: url("../assets/imgs/lixeira-triply-hover.svg");
+}
+
+/* Centraliza a coluna de ações */
+.tabela-despesas th:nth-child(7),
+.tabela-despesas td:nth-child(7) {
+  text-align: center;
 }
 
 /* Categorias */

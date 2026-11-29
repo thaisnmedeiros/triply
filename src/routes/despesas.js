@@ -27,6 +27,11 @@ router.get("/listar/:fkViagem", function (req, res) {
     despesaController.listarDespesas(req, res);
 });
 
+// Exclui uma despesa cadastrada
+router.delete("/excluir/:idDespesa/:fkViagem", function (req, res) {
+    despesaController.excluirDespesa(req, res);
+});
+
 module.exports = router;
 
 //    GET: consulta informações.

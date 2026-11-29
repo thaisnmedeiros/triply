@@ -107,9 +107,38 @@ function listarDespesas(req, res) {
     }
 }
 
+// Exclui uma despesa da viagem selecionada
+function excluirDespesa(req, res) {
+
+    // Recupera os IDs enviados pela rota
+    let idDespesa = req.params.idDespesa;
+    let fkViagem = req.params.fkViagem;
+
+    // Verifica se os dados foram informados
+    if (idDespesa == undefined || fkViagem == undefined) {
+        res.status(400).send("Despesa não identificada!");
+    } else {
+        despesaModel.excluirDespesa(idDespesa, fkViagem)
+            .then(function (resultado) {
+
+                // Verifica se alguma despesa foi excluída
+                if (resultado.affectedRows > 0) {
+                    res.json(resultado);
+                } else {
+                    res.status(404).send("Despesa não encontrada!");
+                }
+            })
+            .catch(function (erro) {
+                console.log("Erro ao excluir despesa:", erro);
+                res.status(500).send("Erro ao excluir despesa!");
+            });
+    }
+}
+
 module.exports = {
     listarGastos,
     buscarDespesasPrevistas,
     cadastrarDespesa,
-    listarDespesas
+    listarDespesas,
+    excluirDespesa
 };

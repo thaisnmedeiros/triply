@@ -209,13 +209,14 @@
                                     <th>Valor realizado</th>
                                     <th>Diferença</th>
                                     <th>Status</th>
+                                    <th>Ações</th>
                                 </tr>
                             </thead>
 
                             <!-- Despesas recebidas do banco -->
                             <tbody id="lista_despesas">
                                 <tr>
-                                    <td colspan="6">Nenhuma despesa cadastrada.</td>
+                                    <td colspan="7">Nenhuma despesa cadastrada.</td>
                                 </tr>
                             </tbody>
 
@@ -520,6 +521,15 @@
                                         ${despesa.status}
                                     </span>
                                 </td>
+                                <td>
+                                    <button class="botao-excluir-despesa"
+                                        onclick="excluirDespesa(${despesa.idDespesa})">
+
+                                        <img src="./assets/imgs/lixeira-triply.svg"
+                                            alt="Excluir despesa">
+
+                                    </button>
+                                </td>
                             </tr>
                         `;
                 }
@@ -650,6 +660,38 @@
             })
             .catch(function (erro) {
                 console.log("Erro ao cadastrar despesa:", erro);
+            });
+    }
+
+    // Exclui uma despesa da viagem
+    function excluirDespesa(idDespesa) {
+
+        // Solicita a confirmação do usuário
+        let confirmacao = confirm("Tem certeza que deseja excluir esta despesa?");
+        // Se o usuário cancelar, encerra a função
+        if (confirmacao == false) {
+            return;
+        }
+
+        // Recupera o ID da viagem selecionada
+        let fkViagem = sessionStorage.ID_VIAGEM;
+
+        // Envia a solicitação de exclusão para o servidor
+        fetch(`/despesas/excluir/${idDespesa}/${fkViagem}`, {
+            method: "DELETE"
+        })
+            .then(function (resposta) {
+
+                if (resposta.ok) {
+                    // Atualiza a página para recalcular os indicadores financeiros
+                    window.location.reload();
+                } else {
+                    alert("Erro ao excluir despesa!");
+                }
+            })
+            .catch(function (erro) {
+                console.log("Erro ao excluir despesa:", erro);
+                alert("Não foi possível excluir a despesa!");
             });
     }
 
