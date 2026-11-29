@@ -1027,6 +1027,39 @@
             });
     }
 
+    // Exclui uma atividade do roteiro da viagem
+    function excluirAtividade(idExperiencia) {
+
+        // Solicita a confirmação do usuário
+        let confirmacao = confirm("Tem certeza que deseja excluir esta atividade?");
+
+        // Encerra a função caso o usuário cancele
+        if (confirmacao == false) {
+            return;
+        }
+
+        // Recupera o ID da viagem selecionada
+        let fkViagem = sessionStorage.ID_VIAGEM;
+
+        // Envia a solicitação de exclusão
+        fetch(`/experiencias/excluir/${idExperiencia}/${fkViagem}`, {
+            method: "DELETE"
+        })
+            .then(function (resposta) {
+                if (resposta.ok) {
+                    // Atualiza as atividades do roteiro
+                    carregarAtividades();
+                } else {
+                    alert("Erro ao excluir atividade!");
+                }
+
+            })
+            .catch(function (erro) {
+                console.log("Erro ao excluir atividade:", erro);
+                alert("Não foi possível excluir a atividade!");
+            });
+    }
+
     // Carrega as atividades do roteiro da viagem
     function carregarAtividades() {
 
@@ -1083,6 +1116,14 @@
                                 document.getElementById(`atividades_${i}`).innerHTML += `
                                     <div class="atividade-roteiro">
                                         <p>${atividades[j].nome}</p>
+
+                                        <button class="botao-excluir-atividade"
+                                            onclick="excluirAtividade(${atividades[j].idExperiencia})">
+
+                                            <img src="./assets/imgs/lixeira-triply.svg"
+                                                alt="Excluir atividade">
+
+                                        </button>
                                     </div>
                                 `;
                             }

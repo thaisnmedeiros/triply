@@ -50,7 +50,39 @@ function listarAtividades(req, res) {
     }
 }
 
+// Exclui uma atividade do roteiro da viagem
+function excluirAtividade(req, res) {
+
+    // Recupera os IDs enviados pela rota
+    let idExperiencia = req.params.idExperiencia;
+    let fkViagem = req.params.fkViagem;
+
+    // Verifica se os IDs foram informados
+    if (idExperiencia == undefined || fkViagem == undefined) {
+
+        res.status(400).send("Atividade não identificada!");
+
+    } else {
+
+        experienciaModel.excluirAtividade(idExperiencia, fkViagem)
+            .then(function (resultado) {
+
+                // Verifica se alguma atividade foi excluída
+                if (resultado.affectedRows > 0) {
+                    res.json(resultado);
+                } else {
+                    res.status(404).send("Atividade não encontrada!");
+                }
+            })
+            .catch(function (erro) {
+                console.log("Erro ao excluir atividade:", erro);
+                res.status(500).send("Erro ao excluir atividade!");
+            });
+    }
+}
+
 module.exports = {
     cadastrarAtividade,
-    listarAtividades
+    listarAtividades,
+    excluirAtividade
 };

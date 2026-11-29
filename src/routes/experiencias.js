@@ -13,4 +13,9 @@ router.get("/listar/:fkViagem", function (req, res) {
     experienciaController.listarAtividades(req, res);
 });
 
+// Exclui uma atividade do roteiro da viagem
+router.delete("/excluir/:idExperiencia/:fkViagem", function (req, res) {
+    experienciaController.excluirAtividade(req, res);
+});
+
 module.exports = router;

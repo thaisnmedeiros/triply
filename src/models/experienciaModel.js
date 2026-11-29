@@ -27,7 +27,18 @@ function listarAtividades(fkViagem) {
     return database.executar(instrucaoSql, [fkViagem]);
 }
 
+// Exclui uma atividade do roteiro da viagem
+function excluirAtividade(idExperiencia, fkViagem) {
+    var instrucaoSql = `
+        DELETE FROM experiencia
+        WHERE idExperiencia = ? AND fkViagem = ?;
+    `;
+    var valores = [idExperiencia, fkViagem];
+    return database.executar(instrucaoSql, valores);
+}
+
 module.exports = {
     cadastrarAtividade,
-    listarAtividades
+    listarAtividades,
+    excluirAtividade
 };
