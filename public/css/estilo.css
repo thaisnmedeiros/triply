@@ -2213,11 +2213,13 @@ body.minhas-viagens {
   content: url("../assets/imgs/lixeira-triply-hover.svg");
 }
 
-/* Espaçamento dos formulários quando abertos */
-.card-despesas .formulario-despesa,
+/* Container do formulário de atividades */
 .card-roteiro .adicionar-roteiro {
-  margin-top: 15px;
-  margin-bottom: 0;
+  background-color: #F9F5FC;
+  border: 1px solid #E5D5F5;
+  border-radius: 16px;
+  padding: 24px 20px;
+  margin-top: 20px;
 }
 
 /* Container do formulário de despesas */
@@ -2295,6 +2297,35 @@ body.minhas-viagens {
 
 .card-roteiro .botao-nova-atividade:hover {
   background-color: #6908A8;
+}
+
+/* Padroniza a altura dos botões dos formulários */
+.botao-salvar-despesa button,
+.botoes-formulario-roteiro button {
+  height: 42px;
+  box-sizing: border-box;
+}
+
+/* Padroniza a altura dos formulários de despesas e roteiro */
+.card-despesas .formulario-despesa,
+.card-roteiro .adicionar-roteiro {
+  min-height: 380px;
+  box-sizing: border-box;
+}
+
+/* Padroniza os títulos dos cards de despesas e roteiro */
+.card-despesas h2,
+.card-roteiro h2 {
+  margin-top: 0;
+  margin-bottom: 16px;
+}
+
+/* Padroniza o espaço dos subtítulos */
+.card-despesas>p,
+.card-roteiro>p {
+  margin-top: 0;
+  margin-bottom: 24px;
+  min-height: 40px;
 }
 
 /* Botão de abrir formulário */
@@ -2682,11 +2713,11 @@ body.minhas-viagens {
 }
 
 /* Título do formulário */
-
-.adicionar-roteiro .titulo-formulario-roteiro {
-  font-size: 16px;
-  color: #820AD1;
-  margin: 0 0 14px;
+.titulo-formulario-roteiro {
+  color: #420A70;
+  font-size: 20px;
+  margin-top: 0;
+  margin-bottom: 24px;
 }
 
 /* Organização dos campos */
@@ -2698,23 +2729,42 @@ body.minhas-viagens {
 }
 
 /* Cada campo do formulário */
-
 .campo-roteiro {
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 6px;
+  margin-bottom: 16px;
 }
 
 /* Identificação dos campos */
-
 .campo-roteiro label {
   font-size: 13px;
   font-weight: bold;
   color: #1D142B;
 }
 
-/* Estilização dos inputs */
+/* Alinhamento dos botões */
+.botoes-formulario-roteiro {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+  margin-top: 24px;
+}
 
+/* Botão cancelar */
+.adicionar-roteiro .botoes-formulario-roteiro .botao-cancelar-atividade {
+  background-color: white;
+  border: 1px solid #820AD1;
+  color: #820AD1;
+}
+
+/* Hover do botão cancelar */
+.adicionar-roteiro .botoes-formulario-roteiro .botao-cancelar-atividade:hover {
+  background-color: #F3E8FC;
+}
+
+/* Estilização dos inputs */
 .adicionar-roteiro .campo-roteiro input {
   width: 100%;
   height: 38px;
@@ -2730,7 +2780,6 @@ body.minhas-viagens {
 }
 
 /* Campo selecionado */
-
 .adicionar-roteiro .campo-roteiro input:focus {
   outline: 1px solid #820AD1;
   border-color: #820AD1;
