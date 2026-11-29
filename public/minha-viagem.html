@@ -188,11 +188,20 @@
                 <!-- Despesas -->
                 <div class="card-minha-viagem card-despesas">
 
-                    <div class="cabecalho-card">
+                    <!-- Cabeçalho do card de despesas -->
+                    <div class="cabecalho-despesas">
+
                         <div>
                             <h2>Minhas despesas</h2>
                             <p>Confira os gastos planejados e realizados para esta viagem.</p>
                         </div>
+
+                        <div class="acoes-despesas">
+                            <button id="btn_nova_despesa" onclick="alternarFormularioDespesa()">
+                                + Nova despesa
+                            </button>
+                        </div>
+
                     </div>
 
                     <!-- Tabela de despesas -->
@@ -236,13 +245,6 @@
                             <h3 id="total_realizado">R$ --</h3>
                         </div>
 
-                    </div>
-
-                    <!-- Botão para abrir ou fechar o formulário de despesas -->
-                    <div class="acoes-despesas">
-                        <button class="botao-nova-despesa" id="btn_nova_despesa" onclick="alternarFormularioDespesa()">
-                            + Nova despesa
-                        </button>
                     </div>
 
                     <!-- Formulário para cadastrar uma nova despesa -->
@@ -317,26 +319,28 @@
 
                             </div>
                         </div>
-                    </div> <!-- fecha o fundo do modal -->
-                </div> <!-- fecha o card de despesas -->
+                    </div>
+                </div>
 
                 <!-- Roteiro da viagem -->
                 <div class="card-minha-viagem card-roteiro">
 
-                    <h2>Roteiro da viagem</h2>
-                    <p>Planeje e acompanhe as experiências do seu destino.</p>
+                    <!-- Cabeçalho do roteiro -->
+                    <div class="cabecalho-roteiro">
 
-                    <!-- Experiências cadastradas -->
-                    <div class="lista-roteiro" id="lista_roteiro">
-                        <p>Você ainda não cadastrou nenhuma atividade.</p>
+                        <h2>Roteiro da viagem</h2>
+
+                        <button id="btn_nova_atividade" onclick="alternarFormularioRoteiro()" title="Nova atividade"
+                            aria-label="Nova atividade">
+                            +
+                        </button>
+
                     </div>
 
-                    <!-- Botão para abrir o formulário -->
-                    <div class="acoes-roteiro">
-                        <button class="botao-nova-atividade" id="btn_nova_atividade"
-                            onclick="alternarFormularioRoteiro()">
-                            + Nova atividade
-                        </button>
+                    <p>Planeje e acompanhe as experiências do seu destino.</p>
+
+                    <!-- Atividades recebidas do banco de dados -->
+                    <div class="lista-roteiro" id="lista_roteiro">
                     </div>
 
                     <!-- Fundo do modal de atividades -->

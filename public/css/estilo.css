@@ -2112,13 +2112,72 @@ body.minhas-viagens {
   border-radius: 8px;
 }
 
-/* Cabeçalho do card de despesas */
-.cabecalho-card {
+/* Organiza o cabeçalho do card de despesas */
+.cabecalho-despesas {
   display: flex;
   justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+/* Posiciona o botão de nova despesa */
+.acoes-despesas {
+  margin: 0;
+  padding: 0;
+}
+
+/* Posiciona o botão de nova atividade */
+.acoes-roteiro {
+  margin-top: 0;
+  margin-bottom: 24px;
+  padding: 0;
+}
+
+.acoes-roteiro button {
+  width: 100%;
+}
+
+/* Evita a quebra de linha no texto do botão */
+#btn_nova_despesa {
+  white-space: nowrap;
+}
+
+/* Botão de adicionar atividade */
+#btn_nova_atividade {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  background-color: #820AD1;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 24px;
+  cursor: pointer;
+  display: flex;
   align-items: center;
-  gap: 15px;
-  margin-bottom: 20px;
+  justify-content: center;
+  transition: 0.2s;
+}
+
+/* Hover do botão */
+#btn_nova_atividade:hover {
+  background-color: #6908A8;
+}
+
+/* Impede a quebra de linha dos valores financeiros */
+.tabela-despesas td:nth-child(3),
+.tabela-despesas td:nth-child(4),
+.tabela-despesas td:nth-child(5) {
+  white-space: nowrap;
+}
+
+/* Mantém o cabeçalho visível durante a rolagem */
+.tabela-despesas th {
+  position: sticky;
+  top: 0;
+  background-color: #F5F1FA;
+  z-index: 1;
 }
 
 /* Organização vertical dos cards */
@@ -2129,7 +2188,7 @@ body.minhas-viagens {
 }
 
 /* Posicionamento dos botões na parte inferior */
-.card-despesas .acoes-despesas,
+.card-despesas,
 .card-roteiro .acoes-roteiro {
   display: flex;
   justify-content: flex-end;
@@ -2332,11 +2391,11 @@ body.minhas-viagens {
   box-shadow: 0 10px 40px rgba(29, 20, 43, 0.15);
 }
 
-/* Padroniza a altura dos formulários de despesas e roteiro */
-.card-despesas .formulario-despesa,
-.card-roteiro .adicionar-roteiro {
-  min-height: 380px;
-  box-sizing: border-box;
+/* Posicionamento dos botões de cadastro */
+.card-despesas .acoes-despesas,
+.card-roteiro .acoes-roteiro {
+  margin-top: 0;
+  padding-top: 0;
 }
 
 /* Padroniza os títulos dos cards de despesas e roteiro */
@@ -2523,6 +2582,18 @@ body.minhas-viagens {
 .tabela-despesas {
   width: 100%;
   border-collapse: collapse;
+}
+
+/* Alinha o título e o botão de adicionar atividade */
+.cabecalho-roteiro {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.cabecalho-roteiro h2 {
+  margin: 0;
 }
 
 /* Padroniza o tamanho das etiquetas de status */
