@@ -135,10 +135,85 @@ function excluirDespesa(req, res) {
     }
 }
 
+// Atualiza uma despesa da viagem selecionada
+function editarDespesa(req, res) {
+
+    // Recupera os IDs enviados pela rota
+    let idDespesa = req.params.idDespesa;
+    let fkViagem = req.params.fkViagem;
+
+    // Recupera os dados enviados pelo formulário
+    let descricao = req.body.descricaoServer;
+    let categoria = req.body.categoriaServer;
+    let valorPrevisto = req.body.valorPrevistoServer;
+    let valorRealizado = req.body.valorRealizadoServer;
+    let status = req.body.statusServer;
+
+    // Valida os campos obrigatórios
+    if (descricao == undefined || descricao == "" ||
+        categoria == undefined || categoria == "" ||
+        valorPrevisto == undefined || valorPrevisto === "" ||
+        status == undefined || status == "") {
+        res.status(400).send("Preencha todos os campos obrigatórios!");
+        return;
+    }
+
+    // Verifica se o valor previsto é inválido, ve se é numero mesmo
+    if (isNaN(Number(valorPrevisto)) || Number(valorPrevisto) < 0) {
+        res.status(400).send("Valor previsto inválido!");
+        return;
+    }
+
+    // Valida o status da despesa
+    if (status != "Prevista" && status != "Paga") {
+        res.status(400).send("Status inválido!");
+        return;
+    }
+
+    // Se a despesa estiver paga, valida o valor realizado
+    if (status == "Paga" &&
+        (valorRealizado == null || valorRealizado === "" ||
+            !Number.isFinite(Number(valorRealizado)) ||
+            Number(valorRealizado) < 0)) {
+
+        res.status(400).send("Informe um valor realizado válido!");
+        return;
+    }
+
+    // Despesas previstas não possuem valor realizado
+    if (status == "Prevista") {
+        valorRealizado = null;
+    }
+
+    despesaModel.editarDespesa(
+        descricao,
+        categoria,
+        valorPrevisto,
+        valorRealizado,
+        status,
+        idDespesa,
+        fkViagem
+    )
+        .then(function (resultado) {
+
+            if (resultado.affectedRows > 0) {
+                res.json(resultado);
+            } else {
+                res.status(404).send("Despesa não encontrada!");
+            }
+
+        })
+        .catch(function (erro) {
+            console.log("Erro ao editar despesa:", erro);
+            res.status(500).send("Erro ao editar despesa!");
+        });
+}
+
 module.exports = {
     listarGastos,
     buscarDespesasPrevistas,
     cadastrarDespesa,
     listarDespesas,
-    excluirDespesa
+    excluirDespesa,
+    editarDespesa
 };

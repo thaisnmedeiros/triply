@@ -249,7 +249,7 @@
                     <!-- coloca pra esconder o formulario inicialmente e so aparece quando o usuario clica pra adicionar despesa-->
                     <div class="formulario-despesa" id="formulario_despesa" style="display: none;">
 
-                        <h3 class="titulo-formulario-despesa">
+                        <h3 class="titulo-formulario-despesa" id="titulo_formulario_despesa">
                             💳 Adicionar nova despesa
                         </h3>
 
@@ -310,7 +310,7 @@
 
                         <!-- Botão de cadastro -->
                         <div class="botao-salvar-despesa">
-                            <button onclick="adicionarDespesa()">
+                            <button onclick="adicionarDespesa()" id="btn_salvar_despesa">
                                 + Adicionar despesa
                             </button>
                         </div>
@@ -374,6 +374,12 @@
 
 <script>
 
+    // Vetor que armazena as despesas recebidas do banco
+    let listaDespesasCadastradas = [];
+
+    // Guarda o ID da despesa que está sendo editada
+    let idDespesaEdicao = null;
+
     // Carrega as despesas cadastradas da viagem
     function carregarDespesas() {
 
@@ -384,6 +390,10 @@
                 return resposta.json();
             })
             .then(function (despesas) {
+
+                // Guarda as despesas recebidas para permitir a edição
+                listaDespesasCadastradas = despesas;
+
                 // Valores previstos por categoria pra o grafico pizza
                 let hospedagem = 0;
                 let transporte = 0;
@@ -397,10 +407,10 @@
                 //limpa a mensagem do grafico pizza antes de criar o grafico
                 mensagem_grafico.innerHTML = "";
 
-                // Se não houver despesas cadastradas. o colspan = 6 coloca pra mesclar as celulas da tabela e aparecer a mensagem nela.
+                // Se não houver despesas cadastradas. o colspan = 7 coloca pra mesclar as celulas da tabela e aparecer a mensagem nela.
                 if (despesas.length == 0) {
                     lista_despesas.innerHTML = `
-                    <tr><td colspan="6">Nenhuma despesa cadastrada.</td></tr>`;
+                    <tr><td colspan="7">Nenhuma despesa cadastrada.</td></tr>`;
                     mensagem_grafico.innerHTML = "Cadastre uma despesa para visualizar o gráfico.";
                     total_previsto.innerHTML = "R$ 0,00";
                     total_realizado.innerHTML = "R$ 0,00";
@@ -522,13 +532,34 @@
                                     </span>
                                 </td>
                                 <td>
-                                    <button class="botao-excluir-despesa"
-                                        onclick="excluirDespesa(${despesa.idDespesa})">
+                                    <div class="acoes-tabela-despesa">
 
-                                        <img src="./assets/imgs/lixeira-triply.svg"
-                                            alt="Excluir despesa">
+                                        <!-- Botão de editar despesa -->
+                                        <button class="botao-editar-despesa"
+                                            onclick="prepararEdicaoDespesa(${despesa.idDespesa})"
+                                            title="Editar despesa">
 
-                                    </button>
+                                            <svg width="18" height="18" viewBox="0 0 24 24"
+                                                fill="none" stroke="currentColor" stroke-width="1.8"
+                                                stroke-linecap="round" stroke-linejoin="round">
+                                                <path d="M12 20h9"/>
+                                                <path d="M16 4a2.8 2.8 0 0 1 4 4L9 19l-5 1 1-5Z"/>
+
+                                            </svg>
+
+                                        </button>
+
+                                        <!-- Botão de excluir despesa -->
+                                        <button class="botao-excluir-despesa"
+                                            onclick="excluirDespesa(${despesa.idDespesa})"
+                                            title="Excluir despesa">
+
+                                            <img src="./assets/imgs/lixeira-triply.svg"
+                                                alt="Excluir despesa">
+
+                                        </button>
+
+                                    </div>
                                 </td>
                             </tr>
                         `;
@@ -573,17 +604,75 @@
 
     // Abre ou fecha o formulário de despesas
     function alternarFormularioDespesa() {
-        //ve se o formulario esta escondido
+
         if (formulario_despesa.style.display == "none") {
-            // exibe o formulario
+
+            // Limpa o formulário para um novo cadastro
+            idDespesaEdicao = null;
+
+            ipt_descricao_despesa.value = "";
+            ipt_categoria_despesa.value = "";
+            ipt_valor_previsto.value = "";
+            ipt_valor_realizado.value = "";
+            ipt_status_despesa.value = "Prevista";
+
+            verificarStatusDespesa();
+
+            // Restaura os textos originais
+            titulo_formulario_despesa.innerHTML = "💳 Adicionar nova despesa";
+            btn_salvar_despesa.innerHTML = "Cadastrar despesa";
+
+            // Exibe o formulário
             formulario_despesa.style.display = "block";
-            // Altera o texto do botão para fechar
             btn_nova_despesa.innerHTML = "− Fechar";
+
         } else {
-            // esconde o formulário
+
+            // Cancela a edição e fecha o formulário
+            idDespesaEdicao = null;
             formulario_despesa.style.display = "none";
-            // restaura o texto original do botão
             btn_nova_despesa.innerHTML = "+ Nova despesa";
+        }
+    }
+    // Preenche o formulário com os dados da despesa selecionada
+    function prepararEdicaoDespesa(idDespesa) {
+
+        // Percorre o vetor de despesas cadastradas
+        for (let i = 0; i < listaDespesasCadastradas.length; i++) {
+
+            let despesa = listaDespesasCadastradas[i];
+
+            // Identifica a despesa selecionada
+            if (despesa.idDespesa == idDespesa) {
+
+                // Guarda o ID da despesa que será editada
+                idDespesaEdicao = idDespesa;
+
+                // Preenche os campos do formulário
+                ipt_descricao_despesa.value = despesa.descricao;
+                ipt_categoria_despesa.value = despesa.categoria;
+                ipt_valor_previsto.value = despesa.valorPrevisto;
+                ipt_valor_realizado.value = despesa.valorRealizado;
+                ipt_status_despesa.value = despesa.status;
+
+                // Habilita ou desabilita o valor realizado
+                verificarStatusDespesa();
+
+                // Altera o título e o botão
+                titulo_formulario_despesa.innerHTML = "✏️ Editar despesa";
+                btn_salvar_despesa.innerHTML = "Salvar alterações";
+
+                // Abre o formulário
+                formulario_despesa.style.display = "block";
+                btn_nova_despesa.innerHTML = "− Fechar";
+
+                // Leva o usuário até o formulário
+                formulario_despesa.scrollIntoView({
+                    behavior: "smooth"
+                });
+
+                break;
+            }
         }
     }
 
@@ -628,9 +717,22 @@
             valorRealizado = null;
         }
 
+        // Define a rota e o método para cadastrar uma despesa
+        let rota = "/despesas/cadastrar";
+        let metodo = "POST";
+        let mensagemSucesso = "Despesa cadastrada com sucesso!";
+
+        // Se houver uma despesa em edição, utiliza a rota de atualização
+        if (idDespesaEdicao != null) {
+
+            rota = `/despesas/editar/${idDespesaEdicao}/${fkViagem}`;
+            metodo = "PUT";
+            mensagemSucesso = "Despesa atualizada com sucesso!";
+        }
+
         // Envia os dados para a API
-        fetch("/despesas/cadastrar", {
-            method: "POST",
+        fetch(rota, {
+            method: metodo,
             headers: {
                 "Content-Type": "application/json"
             },
@@ -647,14 +749,14 @@
             .then(function (resposta) {
 
                 if (resposta.ok) {
-                    alert("Despesa cadastrada com sucesso!");
+                    alert(mensagemSucesso);
 
                     // Atualiza a página para carregar os novos valores toda vez que a despesa for cadastrada, mostrando as KPIs 
                     //e barras de orçamento ja atualizados com os novos valores
                     window.location.reload();
 
                 } else {
-                    alert("Erro ao cadastrar despesa!");
+                    alert("Erro ao salvar despesa!");
                 }
 
             })

@@ -68,10 +68,36 @@ function excluirDespesa(idDespesa, fkViagem) {
     return database.executar(instrucaoSql, valores);
 }
 
+// Atualiza os dados de uma despesa cadastrada
+function editarDespesa(descricao, categoria, valorPrevisto, valorRealizado, status, idDespesa, fkViagem) {
+
+    var instrucaoSql = `
+        UPDATE despesa
+        SET descricao = ?,
+            categoria = ?,
+            valorPrevisto = ?,
+            valorRealizado = ?,
+            status = ?
+        WHERE idDespesa = ? AND fkViagem = ?;
+    `;
+
+    var valores = [
+        descricao,
+        categoria,
+        valorPrevisto,
+        valorRealizado,
+        status,
+        idDespesa,
+        fkViagem
+    ];
+    return database.executar(instrucaoSql, valores);
+}
+
 module.exports = {
     listarGastos,
     buscarDespesasPrevistas,
     cadastrarDespesa,
     listarDespesas,
-    excluirDespesa
+    excluirDespesa,
+    editarDespesa
 };

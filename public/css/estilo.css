@@ -2332,6 +2332,36 @@ body.minhas-viagens {
   margin-top: 8px;
 }
 
+/* Agrupa os botões de edição e exclusão */
+.acoes-tabela-despesa {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+/* Botão de editar despesa */
+.tabela-despesas .botao-editar-despesa {
+  background-color: transparent;
+  border: none;
+  border-radius: 8px;
+  padding: 6px;
+  width: 32px;
+  height: 32px;
+  color: #625A75;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.2s;
+}
+
+/* Destaque roxo ao passar o mouse */
+.tabela-despesas .botao-editar-despesa:hover {
+  background-color: #F3E8FC;
+  color: #820AD1;
+}
+
 /* Distribuição da seção de despesas e roteiro */
 .linha-minha-viagem.linha-despesas-roteiro {
   display: grid;

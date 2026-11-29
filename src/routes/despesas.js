@@ -32,6 +32,11 @@ router.delete("/excluir/:idDespesa/:fkViagem", function (req, res) {
     despesaController.excluirDespesa(req, res);
 });
 
+// Atualiza uma despesa cadastrada
+router.put("/editar/:idDespesa/:fkViagem", function (req, res) {
+    despesaController.editarDespesa(req, res);
+});
+
 module.exports = router;
 
 //    GET: consulta informações.
