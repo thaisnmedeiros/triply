@@ -2452,6 +2452,133 @@ body.minhas-viagens {
   align-items: center;
 }
 
+/* Cabeçalho do banner da viagem */
+
+.cabecalho-banner-viagem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  width: 100%;
+  box-sizing: border-box;
+  padding-right: 24px;
+}
+
+.formulario-editar-viagem input,
+.formulario-editar-viagem select,
+.formulario-editar-viagem textarea {
+  text-align: left;
+  color: #1D142B;
+}
+
+.botao-editar-viagem {
+  margin-right: 24px;
+}
+
+/* Botão para editar a viagem */
+
+.botao-editar-viagem {
+  background-color: white;
+  color: #820AD1;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 18px;
+  font-size: 14px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: 0.2s;
+}
+
+.botao-editar-viagem:hover {
+  background-color: #F3E8FC;
+}
+
+/* Modal de edição da viagem */
+
+.formulario-editar-viagem {
+  background-color: white;
+  border: 1px solid #E5D5F5;
+  border-radius: 16px;
+  padding: 30px;
+  width: 580px;
+  max-width: 90%;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-sizing: border-box;
+  box-shadow: 0 10px 40px rgba(29, 20, 43, 0.15);
+}
+
+/* Título do modal */
+
+.formulario-editar-viagem h3 {
+  color: #420A70;
+  font-size: 22px;
+  margin-top: 0;
+  margin-bottom: 24px;
+}
+
+/* Campos do formulário */
+
+.formulario-editar-viagem input,
+.formulario-editar-viagem select,
+.formulario-editar-viagem textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #E5D5F5;
+  border-radius: 8px;
+  box-sizing: border-box;
+  font-family: inherit;
+  font-size: 14px;
+}
+
+/* Campo de descrição */
+
+.formulario-editar-viagem textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+/* Alinhamento dos botões */
+
+.botoes-editar-viagem {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.botoes-editar-viagem button {
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-family: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Botão cancelar */
+
+.botao-cancelar-viagem {
+  background-color: white;
+  color: #820AD1;
+  border: 1px solid #820AD1;
+}
+
+.botao-cancelar-viagem:hover {
+  background-color: #F3E8FC;
+}
+
+/* Botão salvar */
+
+.botao-salvar-viagem {
+  background-color: #820AD1;
+  color: white;
+  border: 1px solid #820AD1;
+}
+
+.botao-salvar-viagem:hover {
+  background-color: #6908A8;
+}
+
 .cabecalho-card .botao-nova-despesa:hover {
   background-color: #6908A8;
 }

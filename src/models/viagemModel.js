@@ -36,7 +36,40 @@ function listarPorUsuario(fkUsuario) {
     return database.executar(instrucaoSql, [fkUsuario]);
 }
 
+// Atualiza as informações de uma viagem cadastrada
+function editarViagem(titulo, descricao, destino, pais, dataInicio, dataFim, orcamento, status, idViagem, fkUsuario) {
+
+    var instrucaoSql = `
+        UPDATE viagem
+        SET titulo = ?,
+            descricao = ?,
+            destino = ?,
+            pais = ?,
+            dataInicio = ?,
+            dataFim = ?,
+            orcamento = ?,
+            status = ?
+        WHERE idViagem = ? AND fkUsuario = ?;
+    `;
+
+    var valores = [
+        titulo,
+        descricao,
+        destino,
+        pais,
+        dataInicio,
+        dataFim,
+        orcamento,
+        status,
+        idViagem,
+        fkUsuario
+    ];
+
+    return database.executar(instrucaoSql, valores);
+}
+
 module.exports = {
     cadastrar,
-    listarPorUsuario
+    listarPorUsuario,
+    editarViagem
 };

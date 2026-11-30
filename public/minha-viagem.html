@@ -65,7 +65,16 @@
                 <img id="imagem_viagem" alt="Imagem da viagem">
                 <div class="informacoes-banner">
                     <span id="status_viagem">--</span>
-                    <h1 id="nome_viagem">Carregando viagem...</h1>
+                    <!-- Título e botão de edição da viagem -->
+                    <div class="cabecalho-banner-viagem">
+
+                        <h1 id="nome_viagem">Carregando viagem...</h1>
+
+                        <button class="botao-editar-viagem" onclick="abrirModalViagem()">
+                            ✏️ Editar viagem
+                        </button>
+
+                    </div>
 
                     <div class="detalhes-banner">
                         <p id="destino_viagem">📍 --</p>
@@ -389,6 +398,99 @@
     </div>
     </div>
 
+    <!-- Fundo do modal de edição da viagem -->
+    <div class="fundo-modal" id="modal_viagem" style="display: none;">
+
+        <div class="formulario-editar-viagem">
+
+            <h3>✏️ Editar viagem</h3>
+
+            <!-- Título da viagem -->
+            <div class="linha-campos-despesa">
+                <div class="campo-despesa">
+                    <label>Título da viagem</label>
+                    <input type="text" id="ipt_editar_titulo">
+                </div>
+            </div>
+
+            <!-- edição de destino e país -->
+            <div class="linha-campos-despesa">
+
+                <div class="campo-despesa">
+                    <label>Destino</label>
+                    <input type="text" id="ipt_editar_destino">
+                </div>
+
+                <div class="campo-despesa">
+                    <label>País</label>
+                    <input type="text" id="ipt_editar_pais">
+                </div>
+
+            </div>
+
+            <!-- edição de datas da viagem -->
+            <div class="linha-campos-despesa">
+
+                <div class="campo-despesa">
+                    <label>Data de ida</label>
+                    <input type="date" id="ipt_editar_inicio">
+                </div>
+
+                <div class="campo-despesa">
+                    <label>Data de retorno</label>
+                    <input type="date" id="ipt_editar_fim">
+                </div>
+
+            </div>
+
+            <!-- edição do orçamento e status -->
+            <div class="linha-campos-despesa">
+
+                <div class="campo-despesa">
+                    <label>Orçamento (R$)</label>
+                    <input type="number" id="ipt_editar_orcamento">
+                </div>
+
+                <div class="campo-despesa">
+                    <label>Status</label>
+
+                    <select id="ipt_editar_status">
+                        <option value="Planejamento">Planejamento</option>
+                        <option value="Confirmada">Confirmada</option>
+                        <option value="Em andamento">Em andamento</option>
+                        <option value="Concluída">Concluída</option>
+                        <option value="Cancelada">Cancelada</option>
+                    </select>
+
+                </div>
+
+            </div>
+
+            <!-- edição da descrição da viagem -->
+            <div class="linha-campos-despesa">
+                <div class="campo-despesa">
+                    <label>Descrição da viagem</label>
+                    <textarea id="ipt_editar_descricao" maxlength="255"></textarea>
+                </div>
+            </div>
+
+            <!-- botões do modal -->
+            <div class="botoes-editar-viagem">
+
+                <button class="botao-cancelar-viagem" onclick="fecharModalViagem()">
+                    Cancelar
+                </button>
+
+                <button class="botao-salvar-viagem" onclick="salvarEdicaoViagem()">
+                    Salvar alterações
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
 </body>
 
 </html>
@@ -400,6 +502,9 @@
 
     // Guarda o ID da despesa que está sendo editada
     let idDespesaEdicao = null;
+
+    // Guarda os dados da viagem selecionada
+    let viagemSelecionada = null;
 
     // Carrega as despesas cadastradas da viagem
     function carregarDespesas() {
@@ -1261,6 +1366,36 @@
             });
     }
 
+    // Abre o modal com os dados da viagem selecionada
+    function abrirModalViagem() {
+
+        // Verifica se os dados da viagem já foram carregados
+        if (viagemSelecionada == null) {
+            return;
+        }
+
+        // Preenche os campos do formulário
+        ipt_editar_titulo.value = viagemSelecionada.titulo;
+        ipt_editar_destino.value = viagemSelecionada.destino;
+        ipt_editar_pais.value = viagemSelecionada.pais;
+        ipt_editar_orcamento.value = viagemSelecionada.orcamento;
+        ipt_editar_status.value = viagemSelecionada.status;
+        ipt_editar_descricao.value = viagemSelecionada.descricao;
+
+        // Formata as datas para os inputs
+        // a data pode chegar assim "2027-07-12T03:00:00.000Z", com o substring0,10, pega só a data em si: "2027-07-12"
+        ipt_editar_inicio.value = viagemSelecionada.dataInicio.substring(0, 10);
+        ipt_editar_fim.value = viagemSelecionada.dataFim.substring(0, 10);
+
+        // Exibe o modal
+        modal_viagem.style.display = "flex";
+    }
+
+    // Fecha o modal de edição da viagem
+    function fecharModalViagem() {
+        modal_viagem.style.display = "none";
+    }
+
     function carregarMinhaViagem() {
 
         let idViagem = sessionStorage.ID_VIAGEM;
@@ -1283,6 +1418,9 @@
                         let viagem = viagens[i];
 
                         console.log("Viagem selecionada:", viagem);
+
+                        // Guarda os dados da viagem para permitir a edição
+                        viagemSelecionada = viagem;
 
                         // Preenche o banner com os dados da viagem
                         nome_viagem.innerHTML = viagem.titulo;
@@ -1347,6 +1485,80 @@
             })
             .catch(function (erro) {
                 console.log("Erro ao carregar viagem:", erro);
+            });
+    }
+
+    // Salva as alterações realizadas na viagem
+    function salvarEdicaoViagem() {
+
+        // Recupera os IDs armazenados na sessão
+        let idViagem = sessionStorage.ID_VIAGEM;
+        let fkUsuario = sessionStorage.ID_USUARIO;
+
+        // Captura os valores preenchidos no formulário
+        let titulo = ipt_editar_titulo.value;
+        let descricao = ipt_editar_descricao.value;
+        let destino = ipt_editar_destino.value;
+        let pais = ipt_editar_pais.value;
+        let dataInicio = ipt_editar_inicio.value;
+        let dataFim = ipt_editar_fim.value;
+        let orcamento = ipt_editar_orcamento.value;
+        let status = ipt_editar_status.value;
+
+        // Verifica se todos os campos obrigatórios foram preenchidos
+        if (titulo == "" || descricao == "" || destino == "" ||
+            pais == "" || dataInicio == "" || dataFim == "" ||
+            orcamento == "" || status == "") {
+            alert("Preencha todos os campos!");
+            return;
+        }
+
+        // Verifica se as datas são válidas
+        if (dataFim < dataInicio) {
+            alert("A data de retorno não pode ser anterior à data de ida!");
+            return;
+        }
+
+        // Verifica se o orçamento é válido
+        if (!Number.isFinite(Number(orcamento)) || Number(orcamento) < 0) {
+            alert("Informe um orçamento válido!");
+            return;
+        }
+
+        // Envia os dados atualizados para o backend
+        fetch(`/viagens/editar/${idViagem}/${fkUsuario}`, {
+            method: "PUT",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+
+                tituloServer: titulo,
+                descricaoServer: descricao,
+                destinoServer: destino,
+                paisServer: pais,
+                dataInicioServer: dataInicio,
+                dataFimServer: dataFim,
+                orcamentoServer: orcamento,
+                statusServer: status
+            })
+        })
+            .then(function (resposta) {
+                if (resposta.ok) {
+                    alert("Viagem atualizada com sucesso!");
+                    // Recarrega a página com os dados e indicadores atualizados
+                    window.location.reload();
+                } else {
+                    resposta.text().then(function (mensagem) {
+                        console.log("Código do erro:", resposta.status);
+                        console.log("Erro ao editar viagem:", mensagem);
+                        alert(mensagem);
+                    });
+                }
+            })
+            .catch(function (erro) {
+                console.log("Erro ao editar viagem:", erro);
+                alert("Não foi possível atualizar a viagem!");
             });
     }
 

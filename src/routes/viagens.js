@@ -12,4 +12,9 @@ router.get("/listar/:fkUsuario", function (req, res) {
     viagemController.listarPorUsuario(req, res);
 });
 
+// Atualiza as informações de uma viagem cadastrada
+router.put("/editar/:idViagem/:fkUsuario", function (req, res) {
+    viagemController.editarViagem(req, res);
+});
+
 module.exports = router;
