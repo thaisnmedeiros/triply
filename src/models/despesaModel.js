@@ -7,7 +7,8 @@ function listarGastos(fkUsuario) {
     var instrucaoSql = `
         SELECT
             d.fkViagem,
-            SUM(d.valorRealizado) AS totalGasto
+            SUM(d.valorRealizado) AS totalGasto,
+            SUM(d.valorPrevisto) AS totalPrevisto
         FROM despesa d
         JOIN viagem v ON d.fkViagem = v.idViagem
         WHERE v.fkUsuario = ?

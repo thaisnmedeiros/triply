@@ -92,9 +92,9 @@
                     </div>
 
                     <div class="kpi-viagem kpi-verde">
-                        <p>💰 Saldo disponível</p>
+                        <p>💰 Saldo previsto total</p>
                         <h2 id="saldo_disponivel">R$ --</h2>
-                        <span>Saldo total previsto</span>
+                        <span>Saldo após as despesas planejadas</span>
                     </div>
 
                 </div>
@@ -231,6 +231,7 @@
                         .then(function (preparativos) {
 
                             let totalGasto = 0;
+                            let totalPrevisto = 0;
                             let totalTarefas = 0;
                             let totalConcluidas = 0;
 
@@ -240,9 +241,9 @@
                             for (let i = 0; i < viagens.length; i++) {
 
                                 let viagem = viagens[i];
-
                                 let orcamento = Number(viagem.orcamento);
                                 let gasto = 0;
+                                let previsto = 0;
                                 let tarefas = 0;
                                 let concluidas = 0;
 
@@ -251,6 +252,7 @@
 
                                     if (viagem.idViagem == despesas[j].fkViagem) {
                                         gasto = Number(despesas[j].totalGasto);
+                                        previsto = Number(despesas[j].totalPrevisto);
                                     }
                                 }
 
@@ -286,6 +288,7 @@
 
                                 // Soma os valores para as KPIs gerais
                                 totalGasto += gasto;
+                                totalPrevisto += previsto;
                                 totalTarefas += tarefas;
                                 totalConcluidas += concluidas;
 
@@ -389,15 +392,10 @@
                                 preparativos_concluidos.innerHTML = "--%";
                             }
 
-                            // KPI 4 - Saldo disponível
+                            // KPI 4 - Saldo previsto total
                             let orcamentoTotal = Number(sessionStorage.ORCAMENTO_TOTAL);
 
-                            let saldo = orcamentoTotal - totalGasto;
-
-                            saldo_disponivel.innerHTML = saldo.toLocaleString("pt-BR", {
-                                style: "currency",
-                                currency: "BRL"
-                            });
+                            let saldo = orcamentoTotal - totalPrevisto;
 
                             // Caso não existam viagens cadastradas
                             if (viagens.length == 0) {
