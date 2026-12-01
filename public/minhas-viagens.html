@@ -395,7 +395,17 @@
                             // KPI 4 - Saldo previsto total
                             let orcamentoTotal = Number(sessionStorage.ORCAMENTO_TOTAL);
 
+                            console.log("Orçamento total:", orcamentoTotal);
+                            console.log("Total previsto:", totalPrevisto);
+
                             let saldo = orcamentoTotal - totalPrevisto;
+
+                            console.log("Saldo previsto:", saldo);
+
+                            saldo_disponivel.innerHTML = saldo.toLocaleString("pt-BR", {
+                                style: "currency",
+                                currency: "BRL"
+                            });
 
                             // Caso não existam viagens cadastradas
                             if (viagens.length == 0) {
