@@ -1863,6 +1863,17 @@ body.minhas-viagens {
   object-fit: cover;
 }
 
+/* Descrição da viagem no banner */
+.informacoes-banner .descricao-banner-viagem {
+  color: white;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.5;
+  margin-top: 12px;
+  margin-bottom: 0;
+  max-width: 800px;
+}
+
 /* Informações sobre a imagem */
 .informacoes-banner {
   position: absolute;

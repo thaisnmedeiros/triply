@@ -67,7 +67,6 @@
                     <span id="status_viagem">--</span>
                     <!-- Título e botão de edição da viagem -->
                     <div class="cabecalho-banner-viagem">
-
                         <h1 id="nome_viagem">Carregando viagem...</h1>
 
                         <button class="botao-editar-viagem" onclick="abrirModalViagem()">
@@ -79,6 +78,8 @@
                     <div class="detalhes-banner">
                         <p id="destino_viagem">📍 --</p>
                         <p id="datas_viagem">📅 --</p>
+                        <!-- Descrição da viagem -->
+                        <p id="descricao_viagem" class="descricao-banner-viagem"></p>
                     </div>
                 </div>
             </div>
@@ -1442,6 +1443,8 @@
                         // Exibe as datas da viagem
                         let dataInicio = new Date(viagem.dataInicio);
                         let dataFim = new Date(viagem.dataFim);
+                        // Exibe a descrição da viagem recebida do banco
+                        descricao_viagem.innerText = viagem.descricao;
 
                         datas_viagem.innerHTML = "📅 " +
                             //formata a data no padrao brasileiro. UTC é um fuso horário
