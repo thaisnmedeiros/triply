@@ -2891,10 +2891,13 @@ body.minhas-viagens {
 .total-despesas {
   display: flex;
   justify-content: space-between;
-  margin-top: 25px;
-  background-color: #F5E9FC;
-  padding: 20px 24px;
-  border-radius: 12px;
+  align-items: center;
+  gap: 20px;
+}
+
+.total-despesas>div {
+  flex: 1;
+  text-align: center;
 }
 
 .tabela-despesas tbody tr:hover {
