@@ -2887,17 +2887,39 @@ body.minhas-viagens {
   color: #237A3B;
 }
 
-/* Totais das despesas */
+/* Resumo financeiro das despesas */
 .total-despesas {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 20px;
+  background-color: #F3E8FA;
+  border-radius: 12px;
+  padding: 24px 15px;
+  margin-top: 24px;
 }
 
+/* Distribui igualmente os três valores */
 .total-despesas>div {
   flex: 1;
   text-align: center;
+}
+
+/* Adiciona divisórias entre os valores. seleciona todos os elementos menos o ultimo.*/
+.total-despesas>div:not(:last-child) {
+  border-right: 1px solid #DDC7EF;
+}
+
+/* Títulos dos valores */
+.total-despesas span {
+  color: #625A75;
+  font-size: 14px;
+}
+
+/* Valores financeiros */
+.total-despesas h3 {
+  color: #820AD1;
+  font-size: 22px;
+  margin: 8px 0 0;
 }
 
 .tabela-despesas tbody tr:hover {
