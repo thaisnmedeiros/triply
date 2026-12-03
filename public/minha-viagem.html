@@ -158,13 +158,12 @@
 
                 </div>
 
-                <!-- Checklist -->
+                <!-- Checklist - "gráfico 2"-->
                 <div class="card-minha-viagem">
                     <h2>Checklist da viagem</h2>
                     <p>Organize tudo o que precisa fazer antes de embarcar.</p>
                     <div class="area-checklist">
 
-                        <!-- Resumo dos preparativos -->
                         <h3 id="resumo_checklist">
                             Nenhuma tarefa cadastrada
                         </h3>
@@ -333,7 +332,7 @@
                     </div>
                 </div>
 
-                <!-- Roteiro da viagem -->
+                <!-- Roteiro da viagem ("Gráfico 4")-->
                 <div class="card-minha-viagem card-roteiro">
 
                     <!-- Cabeçalho do roteiro -->
@@ -400,7 +399,7 @@
     </div>
     </div>
 
-    <!-- Fundo do modal de edição da viagem -->
+    <!-- modal de edição da viagem -->
     <div class="fundo-modal" id="modal_viagem" style="display: none;">
 
         <div class="formulario-editar-viagem">
@@ -522,7 +521,7 @@
                 // Guarda as despesas recebidas para permitir a edição
                 listaDespesasCadastradas = despesas;
 
-                // Valores previstos por categoria pra o grafico pizza
+                // Valores previstos por categoria pra o grafico pizza - Gráfico 1
                 let hospedagem = 0;
                 let transporte = 0;
                 let alimentacao = 0;
@@ -530,9 +529,7 @@
                 let outros = 0;
                 //variavel pra guardar o valor realizado da despesa
 
-                // Limpa a tabela antes de adicionar os registros
                 lista_despesas.innerHTML = "";
-                //limpa a mensagem do grafico pizza antes de criar o grafico
                 mensagem_grafico.innerHTML = "";
 
                 // Se não houver despesas cadastradas. o colspan = 7 coloca pra mesclar as celulas da tabela e aparecer a mensagem nela.
@@ -589,7 +586,8 @@
                         });
                     }
 
-                    // Calcula a diferença entre o valor previsto e o realizado e através da classe, estiliza de acordo com o resultado, se foi posit. ou neg.
+                    // Calcula a diferença entre o valor previsto e o realizado e através da classe, 
+                    // estiliza de acordo com o resultado, se foi posit. ou neg.
                     let diferenca = "—";
                     let classeDiferenca = "";
 
@@ -694,7 +692,7 @@
                         `;
                 }
 
-                // "Chama" esse complemento do Chart JS pra mostrar a porcentagem no grafico de orçamento
+                // "Chama" esse complemento do Chart JS pra mostrar a porcentagem no grafico de orçamento - Gráfico 1 - pizza
                 Chart.register(ChartDataLabels);
 
                 // Cria o gráfico de pizza com os valores das despesas
@@ -818,7 +816,6 @@
         // Recupera o ID da viagem selecionada
         let fkViagem = sessionStorage.ID_VIAGEM;
 
-        // Valida os campos obrigatórios
         if (descricao == "" || categoria == "" || valorPrevisto == "") {
             alert("Preencha a descrição, a categoria e o valor previsto!");
             return;
@@ -929,7 +926,7 @@
             });
     }
 
-    // Gráfico de despesas previstas por categoria (pizza por categoria)
+    // Gráfico de despesas previstas por categoria (pizza por categoria) - Gráfico 1 - pizza
     function criarGraficoOrcamento(hospedagem, transporte, alimentacao, passeios, outros) {
 
         // Soma os valores previstos de todas as categorias
@@ -991,19 +988,20 @@
 
     }
 
-    // Cadastra uma nova tarefa no checklist da viagem
+    // Cadastra uma nova tarefa no checklist da viagem - gráfico 2
     function adicionarTarefa() {
         // recupera a tarefa digitada
         let tarefa = ipt_tarefa.value;
+
         // recupera o ID da viagem selecionada
         let fkViagem = sessionStorage.ID_VIAGEM;
-        // Ve se o usuário preencheu o campo
+
         if (tarefa == "") {
             alert("Digite uma tarefa para adicionar ao checklist!");
             return;
         }
 
-        // Envia a tarefa para o banco de dados
+        // Envia a tarefa para o backend
         fetch("/checklist/cadastrar", {
             method: "POST",
             headers: {
@@ -1019,7 +1017,6 @@
                 if (resposta.ok) {
                     alert("Tarefa cadastrada com sucesso!");
 
-                    // Limpa o campo após o cadastro
                     ipt_tarefa.value = "";
 
                     // Atualiza a página
@@ -1035,13 +1032,13 @@
             });
     }
 
-    // carrega as tarefas do checklist da viagem
+    // carrega as tarefas do checklist da viagem - gráfico 2
     function carregarTarefas() {
 
         //pega o id da viagem
         let idViagem = sessionStorage.ID_VIAGEM;
 
-        //consulta as tarefas cadastradas da vuagem
+        //consulta as tarefas cadastradas da viagem
         fetch(`/checklist/listar/${idViagem}`)
             .then(function (resposta) {
                 return resposta.json();
@@ -1124,7 +1121,7 @@
             });
     }
 
-    // atualiza o status de uma tarefa no banco de dados
+    // atualiza o status de uma tarefa no banco de dados - gráfico 2
     function atualizarTarefa(idChecklist, marcado) {
 
         let concluida = 0;
@@ -1165,7 +1162,7 @@
             });
     }
 
-    // Exclui uma tarefa do checklist
+    // Exclui uma tarefa do checklist - gráfico 2
     function excluirTarefa(idChecklist) {
 
         // Solicita a confirmação do usuário se ele tem certeza que quer excluir a tarefa
@@ -1217,7 +1214,7 @@
         }
     }
 
-    // cadastra uma atividade no roteiro da viagem
+    // cadastra uma atividade no roteiro da viagem - "Gráfico 4 - roteiro"
     function adicionarAtividade() {
 
         //tenta recuperar os dados preenchidos
@@ -1268,7 +1265,7 @@
             });
     }
 
-    // Exclui uma atividade do roteiro da viagem
+    // Exclui uma atividade do roteiro da viagem - - "Gráfico 4 - roteiro"
     function excluirAtividade(idExperiencia) {
 
         // Solicita a confirmação do usuário
@@ -1301,7 +1298,7 @@
             });
     }
 
-    // Carrega as atividades do roteiro da viagem
+    // Carrega as atividades do roteiro da viagem - - "Gráfico 4 - roteiro"
     function carregarAtividades() {
 
         let idViagem = sessionStorage.ID_VIAGEM;
@@ -1378,7 +1375,7 @@
             });
     }
 
-    // Abre o modal com os dados da viagem selecionada
+    // Abre o modal com os dados da viagem selecionada - Modal editar viagem
     function abrirModalViagem() {
 
         // Verifica se os dados da viagem já foram carregados
@@ -1443,6 +1440,7 @@
                         if (viagem.imagemCapa != null && viagem.imagemCapa != "") {
                             imagem_viagem.src = "./assets/imgs/viagens/" + viagem.imagemCapa;
                         }
+
 
                         // KPI 1 - Orçamento total
                         let orcamento = Number(viagem.orcamento);
