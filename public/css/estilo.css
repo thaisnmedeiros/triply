@@ -499,6 +499,19 @@ body {
   color: #625A75;
 }
 
+/* Título do indicador financeiro */
+.titulo-gastos-realizados {
+  color: #625A75;
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+
+/* Valores dos gastos realizados */
+.valores-gastos-realizados {
+  color: #625A75;
+  font-size: 12px;
+}
+
 .financeiro-indicadores {
   display: flex;
   gap: 12px;

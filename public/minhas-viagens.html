@@ -322,13 +322,22 @@
 
                                         <!-- Orçamento utilizado -->
                                         <div class="indicador-acompanhamento">
+                                            <!-- Identificação dos gastos realizados -->
+                                            <div class="titulo-gastos-realizados">
+                                                Gastos realizados
+                                            </div>
+
+                                            <!-- Valores financeiros e percentual -->
                                             <div class="texto-acompanhamento">
-                                                <span>
+
+                                                <span class="valores-gastos-realizados">
                                                     ${gastoFormatado} de ${orcamentoFormatado}
                                                 </span>
+
                                                 <span class="valor-financeiro">
                                                     ${percentualGasto.toFixed(0)}%
                                                 </span>
+
                                             </div>
 
                                             <!-- Cria a barra completa que vai ser preenchida de acordo com a porcentagem -->
