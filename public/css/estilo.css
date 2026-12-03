@@ -2167,24 +2167,21 @@ body.minhas-viagens {
   white-space: nowrap;
 }
 
-/* Botão de adicionar atividade */
 #btn_nova_atividade {
-  width: 38px;
-  height: 38px;
+  width: 32px;
+  height: 32px;
   padding: 0;
+  border-radius: 8px;
+  font-size: 22px;
   background-color: #820AD1;
   color: white;
   border: none;
-  border-radius: 10px;
-  font-size: 24px;
   cursor: pointer;
   display: flex;
-  align-items: center;
   justify-content: center;
-  transition: 0.2s;
+  align-items: center;
 }
 
-/* Hover do botão */
 #btn_nova_atividade:hover {
   background-color: #6908A8;
 }
@@ -2738,13 +2735,19 @@ body.minhas-viagens {
 /* Alinha o título e o botão de adicionar atividade */
 .cabecalho-roteiro {
   display: flex;
+  justify-content: space-between;
   align-items: center;
-  gap: 16px;
+  width: 100%;
   margin-bottom: 12px;
 }
 
 .cabecalho-roteiro h2 {
   margin: 0;
+}
+
+.card-roteiro>p {
+  margin-top: 0;
+  line-height: 1.5;
 }
 
 /* Padroniza o tamanho das etiquetas de status */
